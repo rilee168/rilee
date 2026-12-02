@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BY RILEE – GIRCO Retraite</title>
+<style>
+:root{--bg:#eef1f3;--card:#fff;--ink:#1c2733;--mute:#5f6e7c;--line:#d9e0e5;--main:#0f5e73;--mainbg:#e1f0f4;--ok:#1d7a4a;--okbg:#e2f3ea;--warn:#b4531a;--hl:#fff3c4}
+@media(prefers-color-scheme:dark){:root{--bg:#141b21;--card:#1d262e;--ink:#e6ecf0;--mute:#93a3b1;--line:#2f3b45;--main:#5cc0d8;--mainbg:#1b3945;--ok:#6fd49b;--okbg:#1a3527;--warn:#f0a070;--hl:#4a4120}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 "Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+h1{font-size:20px;margin:0}
+.sub{color:var(--mute);font-size:13px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--main);outline-offset:1px}
+#search{width:300px;max-width:100%}
+button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;background:var(--mainbg);color:var(--main)}
+button:hover{filter:brightness(.95)}
+.solid{background:var(--main);color:var(--card)}
+.ok{background:var(--okbg);color:var(--ok)}
+.ghost{background:transparent;color:var(--mute);padding:6px 9px}
+.layout{display:grid;grid-template-columns:200px 1fr 340px;gap:16px;padding:16px 20px;max-width:1500px;margin:auto;align-items:start}
+nav{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;display:flex;flex-direction:column;gap:3px}
+nav button{text-align:left;background:transparent;color:var(--ink);font-weight:500;display:flex;justify-content:space-between;gap:6px}
+nav button.on{background:var(--main);color:var(--card);font-weight:600}
+nav small{opacity:.7}
+.list{display:flex;flex-direction:column;gap:8px}
+.cat{font-size:13px;font-weight:700;color:var(--mute);margin:12px 2px 2px}
+.row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--main);border-radius:10px;padding:10px 12px}
+.row:hover{border-color:var(--main)}
+.txt{cursor:pointer}
+.lab{font-size:12px;font-weight:700;color:var(--main)}
+.btns{display:flex;gap:5px}
+mark{background:var(--hl);color:inherit;border-radius:3px}
+aside{position:sticky;top:76px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+aside h2,.add h2{font-size:16px;margin:0 0 8px}
+#note{width:100%;min-height:200px;resize:vertical}
+#spell{max-height:280px;overflow:auto;margin-top:8px}
+#recent{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;align-items:center}
+#recent button{font-size:13px;padding:5px 10px;border-radius:20px}
+.chk{display:grid;gap:5px;margin:12px 0 0;font-size:14px}
+.chk label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.chk input{width:auto;accent-color:var(--main)}
+.timer{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+#clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:52px}
+.memo summary{cursor:pointer;font-weight:700}
+.gchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.gchips button{font-size:12px;padding:3px 9px;border-radius:20px}
+.gchips button.on{background:var(--main);color:var(--card)}
+.gpanel{max-width:1500px;margin:12px auto 0;padding:0 20px}
+.gwrap{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.gtop{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.gtop input{flex:1;min-width:220px}
+.gbox{border:1px solid var(--line);border-left:4px solid var(--main);border-radius:10px;padding:10px 12px;margin:8px 0}
+.gbox h3{margin:0 0 4px;font-size:16px}
+.gbox p{margin:4px 0;font-size:14px}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.calc h3{margin:0 0 8px;font-size:15px}
+.cgrid,.cres{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.cgrid label{font-size:12px;color:var(--mute);display:flex;flex-direction:column;gap:3px}
+.cres{margin-top:10px}
+.cres div{background:var(--bg);border-radius:8px;padding:8px 10px;font-size:13px}
+.cres b{display:block;font-size:17px;color:var(--ink)}
+.calc hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+
+.kbchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.kbchips button{font-size:13px;padding:5px 10px;border-radius:20px}
+.kbitem{border:1px solid var(--line);border-left:4px solid var(--main);border-radius:10px;padding:8px 12px;margin:6px 0;background:var(--card)}
+.kbitem summary{cursor:pointer}
+.kba{font-size:14px;color:var(--mute);margin-top:3px;font-weight:400}
+.kbitem ul{margin:8px 0 8px 18px;padding:0;font-size:14px}
+.kbitem li{margin:3px 0}
+.iss{border-top:1px solid var(--line);padding:8px 0;font-size:13px}
+.iss button{font-size:13px;padding:4px 9px;margin:4px 4px 0 0}
+.add{margin:20px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.addgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.addgrid textarea{grid-column:1/-1;min-height:70px}
+.empty{color:var(--mute);padding:20px;text-align:center}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 18px;border-radius:9px;display:none;z-index:9}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}nav{position:static;max-height:none;flex-direction:row;flex-wrap:wrap}aside{position:static;order:-1}header{position:static}}
+@media(max-width:600px){.row{grid-template-columns:1fr}.addgrid{grid-template-columns:1fr}}
+
+.phonegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}
+.phonecard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.phonecard h3{font-size:15px;margin:0 0 8px;color:var(--main)}
+.phonecard p{margin:6px 0;font-size:13px}
+.phonecard a{color:var(--main);font-weight:650}
+.phonenumber{font-size:21px;font-weight:800;margin:5px 0 8px;font-variant-numeric:tabular-nums}
+.phonewarning{margin-top:14px;padding:12px;border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:8px;font-size:13px;background:var(--card)}
+
+</style>
+</head>
+<body>
+<header>
+ <div><h1>BY RILEE – GIRCO Retraite</h1><div class="sub">Clic = copier · « + » = ajouter à la note · <b>/</b> recherche · <b>Entrée</b> copie la 1re phrase · <b>F2</b> note · <b>Tab</b> champ [ ] suivant · <b>Ctrl+Entrée</b> copier la note</div>
+  <div class="gchips" id="gchips" aria-label="Groupes Agirc-Arrco"></div></div>
+ <div class="tools">
+  <input id="search" type="search" placeholder="Rechercher (ex. paiement, mot de passe…)" aria-label="Rechercher">
+  <select id="civ" title="Adapte automatiquement Monsieur/Madame et assuré/assurée" aria-label="Civilité de l'assuré">
+   <option value="n">Monsieur/Madame</option><option value="m">Monsieur</option><option value="f">Madame</option>
+  </select>
+  <button class="solid" onclick="goKB()" title="Raccourci : touche K">📚 Base retraités</button>
+  <button onclick="openTeams()" title="Ouvre Teams dans une fenêtre collée au bord droit de l'écran">Teams</button>
+  <button onclick="exportData()">Exporter</button>
+ </div>
+</header>
+<div class="gpanel" id="gpanel" hidden>
+ <div class="gwrap">
+  <div class="gtop"><input id="gq" type="search" placeholder="Ancienne caisse ou groupe ? (ex. Novalis, Reunica, Carcept, Humanis…)" aria-label="Rechercher un groupe ou une ancienne caisse"><button onclick="gClose()">Fermer</button></div>
+  <details class="gbox" id="gdocs"><summary><b>📮 Envoi de documents à l'Agirc-Arrco (Centre de réception, Gennevilliers)</b></summary>
+   <p><b>Actif / futur retraité</b> (dossier pas encore ouvert) : Centre de réception AGIRC-ARRCO – TSA 46662 – 92621 GENNEVILLIERS CEDEX <button data-gcopy="Centre de réception AGIRC-ARRCO – TSA 46662 – 92621 GENNEVILLIERS CEDEX">Copier</button></p>
+   <p><b>Dossier de retraite en cours d'étude</b> : Centre de réception AGIRC-ARRCO – TSA 66664 – 92621 GENNEVILLIERS CEDEX <button data-gcopy="Centre de réception AGIRC-ARRCO – TSA 66664 – 92621 GENNEVILLIERS CEDEX">Copier</button></p>
+   <p><b>Retraité (allocataire)</b> : Centre de réception AGIRC-ARRCO – TSA 36661 – 92621 GENNEVILLIERS CEDEX <button data-gcopy="Centre de réception AGIRC-ARRCO – TSA 36661 – 92621 GENNEVILLIERS CEDEX">Copier</button></p>
+   <p class="sub">Indiquer le numéro de Sécurité sociale sur tous les courriers. En ligne : espace personnel > Suivi de mon dossier de retraite > Pièces justificatives (dossier ouvert). Pas d'e-mail direct : formulaire agirc-arrco.fr/contacts (sans pièce jointe). Conseiller : 0 970 660 660. Sources : Agirc-Arrco (24/10/2025), AG2R La Mondiale, réponses publiques 2023-2026.</p>
+  </details>
+  <details class="gbox" id="gsoc"><summary><b>🤝 Action sociale Agirc-Arrco : l'essentiel</b></summary>
+   <p>Une seule demande d'aide par foyer auprès des caisses Agirc-Arrco ; dossier avec justificatifs, aucune garantie d'attribution.</p>
+   <p>Aide à domicile momentanée : <b>0 971 090 971</b> · Bilan de prévention gratuit : centredeprevention.fr · Aidants : maboussoleaidants.fr · Trouver la caisse : agirc-arrco.fr/caisses-de-retraite.</p>
+   <p>Agirc-Arrco (fédération) : pas d'e-mail direct, formulaire de contact. Données personnelles (courrier) : Agirc-Arrco, DRJ, 16-18 rue Jules César, 75012 Paris (avec pièce d'identité).</p>
+  </details>
+  <div id="gout"></div>
+  <p class="sub" style="margin:8px 0 0">Groupes cités par l'Agirc-Arrco (10 groupes métropole et outre-mer, communiqué 2025). Les anciennes caisses viennent d'une liste de 2015 : des regroupements ont eu lieu depuis. Pour identifier la caisse exacte d'un assuré : agirc-arrco.fr/caisses-de-retraite · Numéro national Agirc-Arrco : 0 970 660 660.</p>
+ </div>
+</div>
+<div class="layout">
+ <nav id="nav" aria-label="Catégories"></nav>
+ <main>
+  <div id="recent"></div>
+  <div class="sub" id="count"></div>
+  <div class="list" id="list"></div>
+
+  <section class="add" id="kb">
+   <h2>📚 Base de connaissances – Retraités &amp; Agirc-Arrco</h2>
+   <p class="sub">Réponses rapides : clique sur une fiche pour le détail, « Copier la réponse » pour la phrase prête à dire ou à noter. Raccourci : touche <b>K</b>.</p>
+   <div class="calc" id="calc">
+    <h3>🧮 Calculateur de points et de pension (estimation automatique)</h3>
+    <div class="cgrid">
+     <label>Salaire annuel brut (€)<input id="c_sal" inputmode="decimal" placeholder="ex. 30 000"></label>
+    </div>
+    <details style="margin-top:8px"><summary class="sub" style="cursor:pointer">Paramètres modifiables (valeurs 2026 par défaut ; changer pour une autre année)</summary>
+     <div class="cgrid" style="margin-top:8px">
+      <label>Plafond annuel Sécu (PASS) €<input id="c_pass" inputmode="decimal" value="48060"></label>
+      <label>Prix d'achat du point €<input id="c_prix" inputmode="decimal" value="20,1877"></label>
+      <label>Taux contractuel T1 %<input id="c_t1" inputmode="decimal" value="6,20"></label>
+      <label>Taux contractuel T2 %<input id="c_t2" inputmode="decimal" value="17"></label>
+      <label>Valeur de service du point €<input id="c_vs" inputmode="decimal" value="1,4587"></label>
+      <label>Plafond majoration enfants €<input id="c_plaf" inputmode="decimal" value="2367,48"></label>
+     </div>
+    </details>
+    <div class="cres">
+     <div>Salaire tranche 1<b id="r_s1">—</b></div><div>Salaire tranche 2<b id="r_s2">—</b></div>
+     <div>Points tranche 1<b id="r_p1">—</b></div><div>Points tranche 2<b id="r_p2">—</b></div>
+     <div>Points acquis sur l'année<b id="r_pts">—</b></div><div>Pension brute /an générée<b id="r_pen">—</b></div>
+    </div>
+    <div style="margin-top:8px"><button onclick="calcUse()">→ Reporter ces points dans le calcul de pension</button></div>
+    <hr>
+    <div class="cgrid">
+     <label>Total de points<input id="c_pts" inputmode="decimal" placeholder="ex. 5 000"></label>
+     <label>Majoration enfants<select id="c_maj"><option value="0">Aucune</option><option value="10">10 % (3 enfants ou +)</option><option value="5">5 % par enfant à charge</option></select></label>
+     <label>Nb enfants à charge (si 5 %)<input id="c_nb" inputmode="numeric" value="1"></label>
+     <label>Part de retraite versée % (progressive)<input id="c_frac" inputmode="decimal" value="100"></label>
+     <label>Prélèvements sociaux<select id="c_tx"><option value="0">0 % (exonéré)</option><option value="4.3">4,3 % (taux réduit)</option><option value="7.4">7,4 % (taux médian)</option><option value="9.1" selected>9,1 % (taux normal)</option></select></label>
+    </div>
+    <div class="cres">
+     <div>Pension brute de base /an<b id="r_base">—</b></div><div>Majoration retenue /an<b id="r_maj">—</b></div>
+     <div>Pension brute versée /an<b id="r_tot">—</b></div><div>Pension brute /mois<b id="r_m">—</b></div>
+     <div>Après prélèvements sociaux /mois<b id="r_net">—</b></div><div>Réversion 60 % /mois<b id="r_rev">—</b></div>
+    </div>
+    <hr>
+    <div class="cgrid"><label>Pension brute mensuelle souhaitée (€)<input id="c_want" inputmode="decimal" placeholder="ex. 800"></label></div>
+    <div class="cres"><div>Points nécessaires<b id="r_need">—</b></div></div>
+    <div style="margin-top:8px"><button class="ok" onclick="calcCopy()">Copier le détail</button></div>
+    <p class="sub" style="margin:8px 0 0">Estimation indicative avec le seul taux contractuel (T1 jusqu'à 1 PASS, T2 de 1 à 8 PASS) : elle ne remplace ni le relevé de points ni la notification. Avant impôt sur le revenu. Plafond de majoration à vérifier.</p>
+   </div>
+   <input id="kbq" type="search" placeholder="Rechercher (ex. réversion, CSG, valeur du point, âge légal 1964, retraite progressive…)" style="width:100%" aria-label="Rechercher dans la base de connaissances">
+   <div id="kbchips" class="kbchips"></div>
+   <div id="kblist"></div>
+   <details class="add" style="margin:12px 0 0"><summary><b>➕ Ajouter mon propre tuto CRM</b></summary>
+    <input id="ktitle" placeholder="Titre (ex. Créer un rappel dans le CRM)" style="width:100%;margin-top:8px">
+    <textarea id="ksteps" placeholder="Une étape par ligne : la première ligne sert de résumé…" style="width:100%;min-height:110px;margin-top:8px"></textarea>
+    <div style="margin-top:8px"><button class="solid" onclick="addTuto()">Enregistrer le tuto</button></div>
+    <p class="sub" style="margin:8px 0 0">Enregistré dans ce navigateur uniquement. Aucune donnée d'assuré.</p>
+   </details>
+   <p class="sub" style="margin-top:12px">Informations vérifiées le 01/12/2026 (Agirc-Arrco, Assurance retraite, Info Retraite, service-public.gouv.fr, DGFiP). Les données marquées « à vérifier » proviennent de sources secondaires. En cas de doute, la circulaire Agirc-Arrco ou le site officiel fait foi : les règles changent (lois de financement, accords Agirc-Arrco).</p>
+  </section>
+
+  <section class="add" id="annuaire-retraite">
+   <h2>📞 Annuaire téléphonique national – Retraite & action sociale</h2>
+   <p class="sub">Numéros publics nationaux ou contacts de caisses complémentaires. Pour les lignes d'action sociale des groupes, vérifier d'abord la caisse d'affiliation de l'assuré : elles ne sont pas interchangeables.</p>
+   <div class="phonegrid">
+    <article class="phonecard">
+     <h3>Assurance retraite – CNAV / Carsat / CGSS</h3>
+     <div class="phonenumber"><a href="tel:3960">3960</a></div>
+     <p><b>Du lundi au vendredi : 8 h – 17 h</b><br>Retraite de base du régime général : carrière, relevé, demande et suivi de retraite, paiement, réversion et action sociale.</p>
+     <p>Depuis l'étranger : <b>+33 9 71 10 39 60</b></p>
+     <a target="_blank" rel="noopener" href="https://www.lassuranceretraite.fr/">lassuranceretraite.fr</a>
+    </article>
+    <article class="phonecard">
+     <h3>Assistance technique espace Assurance retraite</h3>
+     <div class="phonenumber"><a href="tel:0971102010">09 71 10 20 10</a></div>
+     <p><b>Du lundi au vendredi : 8 h – 17 h</b><br>Connexion, identifiant, mot de passe et difficultés techniques de l'espace personnel. Pas pour le suivi d'un dossier retraite.</p>
+    </article>
+    <article class="phonecard">
+     <h3>Agirc-Arrco – Retraite complémentaire salariés du privé</h3>
+     <div class="phonenumber"><a href="tel:0970660660">0 970 660 660</a></div>
+     <p><b>Du lundi au vendredi : 8 h 30 – 18 h</b><br>Points, carrière complémentaire, estimation, demande et suivi de retraite, réversion et orientation vers la caisse.</p>
+     <a target="_blank" rel="noopener" href="https://www.agirc-arrco.fr/">agirc-arrco.fr</a>
+    </article>
+    <article class="phonecard">
+     <h3>CNRACL – Fonctionnaires territoriaux et hospitaliers</h3>
+     <div class="phonenumber"><a href="tel:0556113335">05 56 11 33 35</a></div>
+     <p><b>Du lundi au vendredi : 9 h – 12 h 30 et 13 h 30 – 16 h</b><br>Réglementation, liquidation, simulation, validation et régularisation de carrière.</p>
+     <p>Hotline espace « Ma retraite publique » : <b><a href="tel:0969322442">09 69 32 24 42</a></b> (9 h – 12 h 30 / 13 h 30 – 17 h).</p>
+     <a target="_blank" rel="noopener" href="https://www.cnracl.retraites.fr/">cnracl.retraites.fr</a>
+    </article>
+    <article class="phonecard">
+     <h3>IRCANTEC – Contractuels publics / élus</h3>
+     <div class="phonenumber"><a href="tel:0241052525">02 41 05 25 25</a></div>
+     <p><b>Du lundi au vendredi : 9 h – 17 h</b><br>Informations retraite et démarches IRCANTEC.</p>
+     <p>Serveur vocal pension : <b><a href="tel:0241052400">02 41 05 24 00</a></b> (24 h/24, 7 j/7).</p>
+     <p>Action sociale IRCANTEC : <b><a href="tel:0241052514">02 41 05 25 14</a></b> (horaires spécifiques).</p>
+     <a target="_blank" rel="noopener" href="https://www.ircantec.retraites.fr/">ircantec.retraites.fr</a>
+    </article>
+    <article class="phonecard">
+     <h3>MSA – Salariés et non-salariés agricoles</h3>
+     <div class="phonenumber">Pas de numéro national unique</div>
+     <p>Les coordonnées téléphoniques dépendent de la caisse MSA de l'assuré. Retrouver la caisse et son numéro officiel sur le site national.</p>
+     <a target="_blank" rel="noopener" href="https://www.msa.fr/lfp/contact">Trouver sa MSA – msa.fr/contact</a>
+    </article>
+   </div>
+   <h3 style="margin-top:18px">Action sociale des caisses Agirc-Arrco – lignes dédiées</h3>
+   <p class="sub">À utiliser uniquement après identification de la caisse de retraite complémentaire de l'assuré. Ce sont des contacts de services d'accompagnement social publiés par l'Agirc-Arrco, pas des numéros génériques pour toutes les caisses.</p>
+   <div class="phonegrid">
+    <article class="phonecard"><h3>AG2R LA MONDIALE</h3><div class="phonenumber"><a href="tel:0969361043">09 69 36 10 43</a></div></article>
+    <article class="phonecard"><h3>AGRICA</h3><div class="phonenumber"><a href="tel:0800944333">0 800 944 333</a></div></article>
+    <article class="phonecard"><h3>APICIL</h3><div class="phonenumber"><a href="tel:0426238244">04 26 23 82 44</a></div></article>
+    <article class="phonecard"><h3>AUDIENS</h3><p>Actifs : <a href="tel:0173176726">01 73 17 67 26</a><br>Retraités : <a href="tel:0173173927">01 73 17 39 27</a></p></article>
+    <article class="phonecard"><h3>B2V</h3><div class="phonenumber"><a href="tel:0149073159">01 49 07 31 59</a></div></article>
+    <article class="phonecard"><h3>IRCEM</h3><div class="phonenumber"><a href="tel:0980980990">09 80 98 09 90</a></div></article>
+    <article class="phonecard"><h3>IRP AUTO</h3><div class="phonenumber"><a href="tel:0971001000">097 100 1000</a></div></article>
+    <article class="phonecard"><h3>KLESIA</h3><div class="phonenumber"><a href="tel:0969390054">09 69 39 00 54</a></div></article>
+    <article class="phonecard"><h3>LOURMEL</h3><div class="phonenumber"><a href="tel:0140602060">01 40 60 20 60</a></div></article>
+    <article class="phonecard"><h3>MALAKOFF HUMANIS</h3><div class="phonenumber"><a href="tel:3996">39 96</a></div></article>
+    <article class="phonecard"><h3>PRO BTP</h3><p>Paris-Seine : <a href="tel:0155761530">01 55 76 15 30</a><br>Nord–Pas-de-Calais : <a href="tel:0320123514">03 20 12 35 14</a><br>Grand Est : <a href="tel:0383953992">03 83 95 39 92</a><br>Rhône-Alpes–Bourgogne–Auvergne : <a href="tel:0472421600">04 72 42 16 00</a><br>Méditerranée : <a href="tel:0496207070">04 96 20 70 70</a><br>Sud-Ouest : <a href="tel:0556115619">05 56 11 56 19</a><br>Ouest-Atlantique : <a href="tel:0240381522">02 40 38 15 22</a><br>IDF-Centre : <a href="tel:0140313870">01 40 31 38 70</a><br>Normandie-Picardie : <a href="tel:0235072911">02 35 07 29 11</a></p></article>
+   </div>
+   <div class="phonewarning"><b>Réflexe conseiller :</b> identifier le régime et la caisse exacte avant de communiquer un numéro. Pour une demande d'aide sociale Agirc-Arrco, vérifier la caisse d'appartenance puis orienter vers son service dédié. Ne jamais promettre l'attribution d'une aide : le service social étudie la situation et les conditions d'intervention.</div>
+   <p class="sub" style="margin-top:12px">Sources officielles consultées le 01/12/2026 : Assurance retraite, Agirc-Arrco, CNRACL, IRCANTEC, MSA. Les coordonnées des lignes sociales peuvent évoluer : les vérifier sur le site de la caisse avant transfert.</p>
+  </section>
+
+  <details class="add memo"><summary>Mes repères (mémo perso)</summary>
+   <textarea id="memo" style="width:100%;min-height:150px;margin-top:8px" placeholder="Tes repères : numéros de services, procédures, réponses aux questions fréquentes…" oninput="S.memo=this.value;save()"></textarea>
+   <p class="sub" style="margin:8px 0 0">Enregistré dans ce navigateur uniquement. N'y mets aucune donnée d'assuré.</p>
+  </details>
+  <section class="add">
+   <h2>Ajouter une phrase personnelle</h2>
+   <div class="addgrid">
+    <input id="nc" placeholder="Catégorie (ex. Paiement)" list="cats">
+    <input id="nl" placeholder="Motif court (ex. Retard de paiement)">
+    <textarea id="np" placeholder="Phrase complète…"></textarea>
+   </div>
+   <datalist id="cats"></datalist>
+   <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="solid" onclick="addPhrase()">Ajouter</button><button onclick="resetCustom()">Supprimer toutes mes phrases perso</button></div>
+   <p class="sub" style="margin:8px 0 0">Les phrases perso et favoris restent enregistrés dans ce navigateur, sur cet ordinateur. Ne saisis aucune donnée personnelle d'assuré.</p>
+  </section>
+ </main>
+ <aside>
+  <h2>Ma note en cours</h2>
+  <div class="timer"><span class="sub">Durée d'appel</span><span id="clock">0:00</span><button id="tgl" onclick="toggleClock()" title="Démarrer / pause">▶</button><button class="ghost" onclick="resetClock()" title="Remise à zéro">↺</button></div>
+  <textarea id="note" placeholder="Ajoute des phrases avec « + », complète au besoin, puis copie le tout."></textarea>
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="ok" onclick="copyNote()">Copier la note</button><button onclick="schema()" title="Motif / Infos données / Action / Suite">Schéma</button><button onclick="clearNote()">Vider</button></div>
+  <div class="chk" aria-label="Checklist d'appel">
+   <label><input type="checkbox">Identité vérifiée</label>
+   <label><input type="checkbox">Besoin reformulé</label>
+   <label><input type="checkbox">Action réalisée ou demande transmise</label>
+   <label><input type="checkbox">Suite annoncée à l'assuré</label>
+   <label><input type="checkbox">Note relue avant copie</label>
+  </div>
+  <button class="solid" style="width:100%;margin-top:8px" onclick="checkSpelling(true)">Vérifier l'orthographe</button>
+  <div id="spell" aria-live="polite"></div>
+  <p class="sub" style="margin:6px 0 0;font-size:12px">Correction par LanguageTool (service gratuit en ligne) : le texte de la note est envoyé à leurs serveurs.</p>
+  <p class="sub" style="margin:10px 0 0">Adapte chaque formulation à la situation réelle de l'appel. Ne note que les informations communiquées et les actions réellement réalisées.</p>
+ </aside>
+</div>
+<div id="toast"></div>
+<script>
+const BASE=[
+["Suivi de dossier","Avancement","Monsieur/Madame nous contacte ce jour afin de connaître l'état d'avancement de son dossier de retraite."],
+["Suivi de dossier","Documents reçus","Monsieur/Madame souhaite savoir si les documents transmis ont bien été réceptionnés et traités."],
+["Suivi de dossier","Dossier complet","Monsieur/Madame nous contacte afin de savoir si son dossier est complet."],
+["Suivi de dossier","Délai de traitement","Monsieur/Madame souhaite obtenir des informations concernant le délai de traitement de sa demande."],
+["Suivi de dossier","Instruction","Monsieur/Madame sollicite un point sur l'avancement de l'instruction de son dossier."],
+["Documents manquants","Pièces complémentaires","Monsieur/Madame nous contacte concernant une demande de pièces justificatives complémentaires."],
+["Documents manquants","Documents à fournir","Monsieur/Madame souhaite savoir quels documents restent à fournir pour finaliser son dossier."],
+["Documents manquants","Déjà transmis","Monsieur/Madame indique avoir transmis les documents demandés et souhaite connaître leur prise en compte."],
+["Documents manquants","Envoi de justificatifs","Monsieur/Madame nous contacte afin de signaler l'envoi de pièces justificatives."],
+["Demande de retraite","Démarches","Monsieur/Madame nous contacte afin d'obtenir des renseignements sur les démarches à effectuer pour demander sa retraite."],
+["Demande de retraite","Conditions","Monsieur/Madame souhaite connaître les conditions nécessaires pour bénéficier d'un départ à la retraite."],
+["Demande de retraite","Date de départ","Monsieur/Madame sollicite des informations concernant sa date possible de départ à la retraite."],
+["Demande de retraite","Âge légal","Monsieur/Madame souhaite obtenir des précisions concernant l'âge légal de départ."],
+["Demande de retraite","Accompagnement","Monsieur/Madame nous contacte afin d'être accompagné dans ses démarches de demande de retraite."],
+["Paiement","Pension non versée","Monsieur/Madame nous contacte concernant le non-versement de sa pension de retraite."],
+["Paiement","Prochaine date","Monsieur/Madame souhaite connaître la date du prochain paiement de sa pension."],
+["Paiement","Dernier versement manquant","Monsieur/Madame signale ne pas avoir reçu le dernier versement de sa retraite."],
+["Paiement","Montant de pension","Monsieur/Madame souhaite obtenir des explications concernant le montant de sa pension."],
+["Paiement","Écart de versement","Monsieur/Madame nous contacte afin de signaler une différence constatée sur le montant de son versement."],
+["Paiement","Modalités","Monsieur/Madame souhaite connaître les modalités de paiement de sa pension."],
+["Carrière","Relevé de carrière","Monsieur/Madame nous contacte afin d'obtenir des renseignements concernant son relevé de carrière."],
+["Carrière","Période manquante","Monsieur/Madame signale une période d'activité manquante sur son relevé de carrière."],
+["Carrière","Trimestres","Monsieur/Madame souhaite faire le point sur les trimestres enregistrés."],
+["Carrière","Périodes de travail","Monsieur/Madame sollicite des informations concernant la prise en compte de ses périodes de travail."],
+["Carrière","Régularisation","Monsieur/Madame souhaite connaître les démarches nécessaires pour régulariser sa carrière."],
+["Carrière","Anomalie","Monsieur/Madame nous contacte concernant une anomalie constatée sur son relevé de carrière."],
+["Attestations","Attestation de paiement","Monsieur/Madame nous contacte afin d'obtenir une attestation de paiement de sa retraite."],
+["Attestations","Justificatif de pension","Monsieur/Madame souhaite recevoir un justificatif de pension."],
+["Attestations","Document administratif","Monsieur/Madame sollicite l'envoi d'un document administratif."],
+["Attestations","Duplicata","Monsieur/Madame nous contacte afin d'obtenir un duplicata de document."],
+["Attestations","Téléchargement","Monsieur/Madame souhaite connaître les modalités pour télécharger ses documents depuis son espace personnel."],
+["Espace personnel","Accès difficile","Monsieur/Madame nous contacte en raison de difficultés rencontrées pour accéder à son espace personnel."],
+["Espace personnel","Connexion impossible","Monsieur/Madame signale ne pas parvenir à se connecter à son compte."],
+["Espace personnel","Création de compte","Monsieur/Madame souhaite être accompagné dans la création de son espace personnel."],
+["Espace personnel","Mot de passe","Monsieur/Madame nous contacte concernant une difficulté de réinitialisation de son mot de passe."],
+["Espace personnel","Modifier coordonnées","Monsieur/Madame souhaite modifier ses coordonnées personnelles depuis son espace en ligne."],
+["Changement de situation","Coordonnées bancaires","Monsieur/Madame nous contacte afin de signaler un changement de coordonnées bancaires."],
+["Changement de situation","Coordonnées perso","Monsieur/Madame souhaite mettre à jour ses coordonnées personnelles."],
+["Changement de situation","Adresse","Monsieur/Madame nous informe d'un changement d'adresse."],
+["Changement de situation","Situation familiale","Monsieur/Madame souhaite connaître les démarches à effectuer à la suite d'un changement de situation familiale."],
+["Changement de situation","Incidence sur pension","Monsieur/Madame nous contacte afin de signaler un changement de situation susceptible d'avoir une incidence sur sa pension."],
+["Réclamations","Délai trop long","Monsieur/Madame nous contacte afin de faire part de son mécontentement concernant le délai de traitement de son dossier."],
+["Réclamations","Situation anormale","Monsieur/Madame souhaite obtenir des explications concernant une situation qu'il/elle estime anormale."],
+["Réclamations","Absence de réponse","Monsieur/Madame sollicite une intervention concernant l'absence de réponse à sa précédente demande."],
+["Réclamations","Contestation","Monsieur/Madame conteste les informations communiquées concernant son dossier."],
+["Réclamations","Dépôt de réclamation","Monsieur/Madame souhaite déposer une réclamation concernant la gestion de son dossier."],
+["Fin d'appel","Infos communiquées","Les informations demandées ont été communiquées à l'assuré."],
+["Fin d'appel","Démarches expliquées","Les démarches à effectuer ont été expliquées à l'assuré."],
+["Fin d'appel","Délais indicatifs","L'assuré a été informé des délais de traitement indicatifs."],
+["Fin d'appel","Régularisation enregistrée","Une demande de régularisation a été enregistrée."],
+["Fin d'appel","Vérifications nécessaires","Le dossier nécessite des vérifications complémentaires."],
+["Fin d'appel","Justificatifs attendus","L'assuré est invité à transmettre les justificatifs demandés."],
+["Fin d'appel","Orientation","L'assuré a été orienté vers le service compétent."],
+["Fin d'appel","Aucune action","Aucune action complémentaire n'a été effectuée à l'issue de l'appel."],
+["Situations particulières","Appel interrompu","Communication interrompue avant la fin de l'échange."],
+["Situations particulières","Sans réponse","Appel sans réponse de l'assuré."],
+["Situations particulières","Assuré orienté","Assuré orienté vers le service compétent."],
+["Situations particulières","Retour attendu","L'assuré souhaite obtenir un retour concernant sa précédente demande."],
+["Situations particulières","Dossier sans évolution","L'assuré sollicite des précisions concernant l'absence d'évolution de son dossier."],
+["Situations particulières","Appel d'un tiers","Un tiers contacte nos services pour obtenir des renseignements concernant un assuré."]
+].map(p=>({c:p[0],l:p[1],t:p[2],own:false}));
+
+const EXTRA=[
+["Début d'appel","Rappel de l'assuré","Monsieur/Madame nous recontacte à la suite d'un précédent échange avec nos services."],
+["Début d'appel","Suite à un courrier","Monsieur/Madame nous contacte à la suite de la réception d'un courrier de notre part."],
+["Début d'appel","Suite à un e-mail","Monsieur/Madame nous contacte à la suite de la réception d'un e-mail ou d'un message de notre part."],
+["Début d'appel","Premier contact","Il s'agit du premier contact de l'assuré concernant ce sujet."],
+["Début d'appel","Contacts multiples","Monsieur/Madame indique avoir déjà contacté nos services à plusieurs reprises pour le même motif."],
+["Début d'appel","Renseignement général","Monsieur/Madame nous contacte pour une demande de renseignements d'ordre général."],
+["Début d'appel","Motif non précisé","Le motif précis de l'appel n'a pas été communiqué par l'assuré."],
+["Suivi de dossier","Réception de la demande","Monsieur/Madame souhaite savoir si sa demande de retraite a bien été réceptionnée."],
+["Suivi de dossier","Statut du dossier","Monsieur/Madame souhaite connaître le statut actuel de son dossier."],
+["Suivi de dossier","Accusé de réception absent","Monsieur/Madame indique ne pas avoir reçu d'accusé de réception de sa demande."],
+["Suivi de dossier","Date de notification","Monsieur/Madame souhaite connaître la date d'envoi de la notification de sa pension."],
+["Suivi de dossier","Courrier non reçu","Monsieur/Madame indique ne pas avoir reçu le courrier qui lui était annoncé."],
+["Suivi de dossier","Autre régime","Monsieur/Madame souhaite savoir si son dossier a été transmis par un autre régime de retraite."],
+["Suivi de dossier","Relance","Monsieur/Madame effectue une relance concernant une demande déjà formulée."],
+["Suivi de dossier","En cours d'instruction","Le dossier de l'assuré est actuellement en cours d'instruction."],
+["Documents manquants","Mode d'envoi","Monsieur/Madame souhaite savoir comment transmettre ses justificatifs (courrier ou espace personnel)."],
+["Documents manquants","Pièce d'identité","Monsieur/Madame souhaite savoir quelle pièce d'identité doit être fournie."],
+["Documents manquants","RIB","Monsieur/Madame nous contacte concernant la transmission de son relevé d'identité bancaire."],
+["Documents manquants","Attestation employeur","Monsieur/Madame nous contacte concernant la transmission d'une attestation employeur."],
+["Documents manquants","Bulletins de salaire","Monsieur/Madame nous contacte concernant la transmission de bulletins de salaire."],
+["Documents manquants","Notification retraite de base","Monsieur/Madame nous contacte concernant la transmission de sa notification de retraite de base."],
+["Documents manquants","Document introuvable","Monsieur/Madame indique ne pas être en mesure de fournir l'un des documents demandés."],
+["Documents manquants","Déjà fourni","Monsieur/Madame indique avoir déjà fourni le document demandé."],
+["Documents manquants","Délai pour fournir","Monsieur/Madame souhaite connaître le délai dont il/elle dispose pour transmettre les pièces demandées."],
+["Demande de retraite","Quand déposer","Monsieur/Madame souhaite savoir quand déposer sa demande par rapport à la date de départ envisagée."],
+["Demande de retraite","Estimation de pension","Monsieur/Madame souhaite obtenir une estimation du montant de sa future pension."],
+["Demande de retraite","Départ anticipé","Monsieur/Madame sollicite des informations concernant les possibilités de départ anticipé."],
+["Demande de retraite","Taux plein","Monsieur/Madame souhaite obtenir des précisions concernant les conditions d'un départ à taux plein."],
+["Demande de retraite","Demande distincte","Monsieur/Madame souhaite savoir s'il/elle doit effectuer une demande distincte pour sa retraite complémentaire."],
+["Demande de retraite","Date d'effet","Monsieur/Madame souhaite connaître la date d'effet de sa pension."],
+["Demande de retraite","Modifier la demande","Monsieur/Madame souhaite modifier sa demande de retraite."],
+["Demande de retraite","Annuler la demande","Monsieur/Madame souhaite annuler sa demande de retraite."],
+["Demande de retraite","Résidence à l'étranger","Monsieur/Madame souhaite connaître les démarches à effectuer pour une retraite avec résidence à l'étranger."],
+["Demande de retraite","Repousser sa retraite","Monsieur/Madame souhaite connaître les démarches à effectuer pour repousser sa retraite."],
+["Paiement","Premier paiement","Monsieur/Madame souhaite connaître la date de son premier paiement de pension."],
+["Paiement","Périodicité","Monsieur/Madame souhaite connaître la périodicité de versement de sa pension."],
+["Paiement","Trop-perçu","Monsieur/Madame nous contacte concernant un trop-perçu."],
+["Paiement","Rappel de pension","Monsieur/Madame souhaite obtenir des explications concernant un rappel de pension."],
+["Paiement","Baisse du montant","Monsieur/Madame constate une baisse du montant de sa pension et souhaite en connaître la raison."],
+["Paiement","Revalorisation","Monsieur/Madame souhaite obtenir des informations concernant la revalorisation de sa pension."],
+["Paiement","Mauvais compte","Monsieur/Madame signale que son versement a été effectué sur un compte bancaire qui n'est plus le sien."],
+["Paiement","Rejet de virement","Monsieur/Madame nous contacte concernant le rejet d'un virement."],
+["Paiement","Suspension","Monsieur/Madame souhaite connaître la raison de la suspension du paiement de sa pension."],
+["Paiement","Relevé de paiement","Monsieur/Madame indique ne pas avoir reçu son relevé de paiement."],
+["Paiement","Retard du 1er versement","Monsieur/Madame signale un retard dans le premier versement de sa pension."],
+["Paiement","Paiement à l'étranger","Monsieur/Madame nous contacte concernant le versement de sa pension sur un compte à l'étranger."],
+["Calcul de la pension","Points inscrits","Monsieur/Madame souhaite obtenir des explications concernant le nombre de points inscrits sur son compte."],
+["Calcul de la pension","Points manquants","Monsieur/Madame signale une absence de points sur une période d'activité."],
+["Calcul de la pension","Valeur du point","Monsieur/Madame souhaite obtenir des informations concernant la valeur du point."],
+["Calcul de la pension","Détail du calcul","Monsieur/Madame demande le détail du calcul de sa pension."],
+["Calcul de la pension","Majoration enfants","Monsieur/Madame souhaite obtenir des informations concernant les majorations pour enfants."],
+["Calcul de la pension","Minoration temporaire","Monsieur/Madame souhaite des explications concernant l'application d'un coefficient de minoration sur sa pension."],
+["Calcul de la pension","Montant brut / net","Monsieur/Madame souhaite comprendre la différence entre le montant brut et le montant net de sa pension."],
+["Calcul de la pension","Points gratuits","Monsieur/Madame s'interroge sur l'attribution de points pour des périodes non travaillées (chômage, maladie, maternité)."],
+["Calcul de la pension","Simulation","Monsieur/Madame souhaite savoir comment effectuer une simulation du montant de sa pension."],
+["Carrière","Chômage","Monsieur/Madame s'interroge sur la prise en compte de ses périodes de chômage."],
+["Carrière","Maladie / maternité","Monsieur/Madame s'interroge sur la prise en compte de ses périodes de maladie ou de maternité."],
+["Carrière","Employeur disparu","Monsieur/Madame indique que l'un de ses anciens employeurs n'existe plus et souhaite faire valoir ses droits."],
+["Carrière","Activité à l'étranger","Monsieur/Madame nous contacte concernant une période d'activité exercée à l'étranger."],
+["Carrière","Changement de nom","Monsieur/Madame signale un changement de nom pouvant impacter son relevé de carrière."],
+["Carrière","Obtenir le relevé de points","Monsieur/Madame souhaite savoir comment obtenir son relevé de points."],
+["Carrière","Employeur à régulariser","Monsieur/Madame souhaite savoir comment faire régulariser une période par son ancien employeur."],
+["Réversion et décès","Décès d'un assuré","Monsieur/Madame nous informe du décès d'un assuré."],
+["Réversion et décès","Démarches après décès","Monsieur/Madame souhaite connaître les démarches à effectuer à la suite du décès de son conjoint."],
+["Réversion et décès","Demande de réversion","Monsieur/Madame nous contacte afin d'effectuer une demande de pension de réversion."],
+["Réversion et décès","Conditions de réversion","Monsieur/Madame souhaite connaître les conditions pour bénéficier d'une pension de réversion."],
+["Réversion et décès","Pièces pour réversion","Monsieur/Madame souhaite savoir quels documents fournir pour une demande de pension de réversion."],
+["Réversion et décès","Suivi de réversion","Monsieur/Madame souhaite connaître l'avancement de sa demande de pension de réversion."],
+["Réversion et décès","Pension après décès","Monsieur/Madame nous contacte concernant le versement de la pension après le décès de l'assuré."],
+["Réversion et décès","Acte de décès","Monsieur/Madame souhaite savoir si l'acte de décès doit être transmis."],
+["Cumul et reprise d'activité","Cumul emploi-retraite","Monsieur/Madame souhaite obtenir des informations concernant le cumul emploi-retraite."],
+["Cumul et reprise d'activité","Retraite progressive","Monsieur/Madame souhaite obtenir des informations concernant la retraite progressive."],
+["Cumul et reprise d'activité","Reprise d'activité","Monsieur/Madame souhaite savoir si sa reprise d'activité a une incidence sur sa pension."],
+["Cumul et reprise d'activité","Déclaration d'activité","Monsieur/Madame souhaite savoir comment déclarer une activité professionnelle depuis son départ à la retraite."],
+["Cumul et reprise d'activité","Nouveaux points","Monsieur/Madame souhaite savoir si son activité après la liquidation de sa retraite lui permet d'acquérir de nouveaux points."],
+["Fiscalité et prélèvements","Prélèvement à la source","Monsieur/Madame souhaite obtenir des informations concernant le prélèvement à la source appliqué sur sa pension."],
+["Fiscalité et prélèvements","Taux de prélèvement","Monsieur/Madame souhaite connaître le taux de prélèvement qui lui est appliqué."],
+["Fiscalité et prélèvements","Modifier le taux","Monsieur/Madame souhaite savoir comment modifier son taux de prélèvement."],
+["Fiscalité et prélèvements","Prélèvements sociaux","Monsieur/Madame souhaite obtenir des explications concernant les prélèvements sociaux appliqués sur sa pension."],
+["Fiscalité et prélèvements","Taux réduit / exonération","Monsieur/Madame souhaite savoir si un justificatif doit être transmis pour bénéficier d'un taux réduit ou d'une exonération."],
+["Fiscalité et prélèvements","Attestation fiscale","Monsieur/Madame nous contacte afin d'obtenir son attestation fiscale."],
+["Fiscalité et prélèvements","Fiscalité à l'étranger","Monsieur/Madame réside à l'étranger et s'interroge sur la fiscalité de sa pension."],
+["Fiscalité et prélèvements","Avis d'imposition","Monsieur/Madame s'interroge sur la prise en compte de sa pension dans son avis d'imposition."],
+["Attestations","Certificat de vie","Monsieur/Madame nous contacte concernant la transmission d'un certificat de vie."],
+["Attestations","Notification de pension","Monsieur/Madame souhaite obtenir une copie de sa notification de pension."],
+["Attestations","Relevé de points","Monsieur/Madame souhaite recevoir son relevé de points."],
+["Attestations","Pour un tiers (banque, bailleur)","Monsieur/Madame a besoin d'un justificatif de revenus pour un dossier auprès d'un organisme tiers (banque, bailleur…)."],
+["Attestations","Attestation non reçue","Monsieur/Madame indique ne pas avoir reçu l'attestation précédemment demandée."],
+["Attestations","Copie de courrier","Monsieur/Madame souhaite obtenir la copie d'un courrier précédemment envoyé."],
+["Espace personnel","Identifiant oublié","Monsieur/Madame ne parvient pas à retrouver son identifiant de connexion."],
+["Espace personnel","Code non reçu","Monsieur/Madame indique ne pas recevoir le code de validation nécessaire à sa connexion."],
+["Espace personnel","Compte bloqué","Monsieur/Madame signale que son compte est bloqué à la suite de plusieurs tentatives de connexion."],
+["Espace personnel","Changement d'e-mail","Monsieur/Madame souhaite modifier l'adresse e-mail associée à son espace personnel."],
+["Espace personnel","Document non téléchargeable","Monsieur/Madame signale ne pas parvenir à télécharger un document depuis son espace personnel."],
+["Espace personnel","Consulter ses paiements","Monsieur/Madame souhaite savoir comment consulter ses paiements en ligne."],
+["Espace personnel","Navigateur / appareil","Monsieur/Madame rencontre une difficulté technique liée à son navigateur ou à son appareil."],
+["Changement de situation","Téléphone","Monsieur/Madame nous informe d'un changement de numéro de téléphone."],
+["Changement de situation","E-mail","Monsieur/Madame nous informe d'un changement d'adresse e-mail."],
+["Changement de situation","Mariage / PACS","Monsieur/Madame nous informe d'un mariage ou d'un PACS."],
+["Changement de situation","Divorce / séparation","Monsieur/Madame nous informe d'un divorce ou d'une séparation."],
+["Changement de situation","Départ à l'étranger","Monsieur/Madame nous informe de son départ pour l'étranger."],
+["Changement de situation","Retour en France","Monsieur/Madame nous informe de son retour en France."],
+["Changement de situation","Changement de nom","Monsieur/Madame nous informe d'un changement de nom."],
+["Changement de situation","Protection juridique","Monsieur/Madame nous informe de la mise en place d'une mesure de protection juridique."],
+["Mandataire et tiers","Conjoint","Le conjoint de l'assuré nous contacte pour obtenir des renseignements."],
+["Mandataire et tiers","Enfant / proche","Un enfant ou un proche de l'assuré nous contacte pour obtenir des renseignements."],
+["Mandataire et tiers","Représentant légal","Le représentant légal de l'assuré nous contacte pour le compte de ce dernier."],
+["Mandataire et tiers","Sans mandat","Le tiers ne dispose pas de mandat : aucune information confidentielle n'a été communiquée."],
+["Mandataire et tiers","Mandat à fournir","Le tiers est invité à transmettre un mandat ou à faire rappeler l'assuré directement."],
+["Mandataire et tiers","Assuré présent en ligne","L'assuré est présent sur la ligne et autorise expressément le tiers à échanger avec nos services."],
+["Mandataire et tiers","Notaire","Un notaire nous contacte dans le cadre d'une succession."],
+["Mandataire et tiers","Organisme tiers","Un organisme tiers (banque, assurance, administration) nous contacte concernant un assuré."],
+["Réclamations","Erreur de traitement","Monsieur/Madame signale une erreur dans le traitement de son dossier."],
+["Réclamations","Insatisfaction échange précédent","Monsieur/Madame fait part de son insatisfaction à la suite d'un précédent échange avec nos services."],
+["Réclamations","Aucune résolution","Monsieur/Madame indique avoir contacté nos services à plusieurs reprises sans obtenir de résolution."],
+["Réclamations","Difficultés financières","Monsieur/Madame indique rencontrer des difficultés financières en raison de la situation de son dossier."],
+["Réclamations","Demande de responsable","Monsieur/Madame souhaite parler à un responsable."],
+["Réclamations","Rappel par un responsable","Monsieur/Madame demande à être rappelé par un responsable."],
+["Réclamations","Procédure de réclamation","Monsieur/Madame souhaite connaître la procédure pour déposer une réclamation ou saisir le médiateur."],
+["Réclamations","Courrier incompréhensible","Monsieur/Madame souhaite obtenir des explications concernant un courrier qu'il/elle n'a pas compris."],
+["Réclamations","Trop-perçu contesté","Monsieur/Madame conteste la demande de remboursement d'un trop-perçu."],
+["Réclamations","Montant contesté","Monsieur/Madame conteste le montant de sa pension."],
+["Rappel et suivi interne","Rappel programmé","Un rappel a été programmé à la demande de l'assuré."],
+["Rappel et suivi interne","Rappel sous délai","L'assuré a été informé qu'il sera recontacté dans les meilleurs délais."],
+["Rappel et suivi interne","Transmis au gestionnaire","Le dossier a été transmis au service gestionnaire pour traitement."],
+["Rappel et suivi interne","Relance du gestionnaire","Une relance a été effectuée auprès du service gestionnaire."],
+["Rappel et suivi interne","Demande transmise","Une demande a été transmise au service compétent pour traitement."],
+["Rappel et suivi interne","Escalade","La situation a été remontée à un référent pour analyse."],
+["Rappel et suivi interne","En attente de pièces","Le dossier est en attente de la réception des pièces demandées."],
+["Rappel et suivi interne","Modification effectuée","La modification demandée par l'assuré a été enregistrée dans son dossier."],
+["Fin d'appel","Courrier à venir","L'assuré a été informé qu'un courrier de confirmation lui sera adressé."],
+["Fin d'appel","Document envoyé","Le document demandé a été adressé à l'assuré."],
+["Fin d'appel","Accompagnement espace personnel","L'assuré a été accompagné pas à pas dans l'utilisation de son espace personnel."],
+["Fin d'appel","Consulter l'espace perso","L'assuré est invité à consulter son espace personnel pour suivre l'évolution de son dossier."],
+["Fin d'appel","Rappeler si besoin","L'assuré est invité à recontacter nos services en l'absence de nouvelles dans les délais indiqués."],
+["Fin d'appel","Coordonnées du service","Les coordonnées du service compétent ont été communiquées à l'assuré."],
+["Fin d'appel","Informations comprises","L'assuré a indiqué avoir compris les informations communiquées."],
+["Fin d'appel","Pas d'info par téléphone","L'assuré a été informé que certaines informations ne peuvent pas être communiquées par téléphone."],
+["Fin d'appel","Assuré satisfait","L'assuré s'est déclaré satisfait de l'échange."],
+["Fin d'appel","Pièces à envoyer","La liste des pièces à fournir a été communiquée à l'assuré."],
+["Situations particulières","Mauvaise ligne","Échange difficile en raison de la qualité de la ligne téléphonique."],
+["Situations particulières","Difficulté de compréhension","L'assuré rencontre des difficultés de compréhension : les informations ont été reformulées."],
+["Situations particulières","Langue étrangère","L'assuré rencontre des difficultés d'expression en français."],
+["Situations particulières","Propos inappropriés","L'assuré a tenu des propos inappropriés : un rappel du cadre de l'échange a été effectué."],
+["Situations particulières","Appel interrompu (propos)","Appel interrompu à la suite de propos inappropriés, après avertissement."],
+["Situations particulières","Situation de détresse","L'assuré fait part d'une situation de détresse : il a été orienté vers l'interlocuteur adapté."],
+["Situations particulières","Autre organisme","La demande relève d'un autre organisme : l'assuré a été orienté en conséquence."],
+["Situations particulières","Non concerné","L'assuré n'est pas concerné par notre institution."],
+["Situations particulières","Appel doublon","Appel en doublon d'un précédent contact."],
+["Situations particulières","Renseignement général sans dossier","Demande d'information générale sans lien avec un dossier en cours."],
+["À compléter","Prochain paiement","Le prochain paiement est prévu le [date]."],
+["À compléter","Délai communiqué","Un délai de traitement indicatif a été communiqué à l'assuré : [délai]."],
+["À compléter","Dossier déposé le","Monsieur/Madame indique avoir déposé son dossier le [date]."],
+["À compléter","Documents attendus","Documents attendus : [liste des pièces]."],
+["À compléter","Pièces reçues","Pièces reçues le [date] : [liste des pièces]."],
+["À compléter","Bancaires enregistrées","Le changement de coordonnées bancaires a été pris en compte le [date]."],
+["À compléter","Adresse prise en compte","Le changement d'adresse a été pris en compte le [date]."],
+["À compléter","Rappel prévu","Un rappel est prévu le [date] à [heure]."],
+["À compléter","Transmis au service","Le dossier a été transmis au service [nom du service] le [date]."],
+["À compléter","Courrier envoyé","Un courrier a été envoyé le [date] concernant [objet]."],
+["À compléter","Date de départ envisagée","Monsieur/Madame envisage un départ à la retraite le [date]."],
+["À compléter","Réclamation enregistrée","Une réclamation a été enregistrée le [date] concernant [objet]."],
+["À compléter","Écart de versement","Écart constaté sur le versement du [date] : [montant constaté] au lieu de [montant attendu]."],
+["À compléter","Motif libre","Monsieur/Madame nous contacte concernant [motif]."],
+["Avant la retraite","Relevé de points actif","Monsieur/Madame, encore en activité, souhaite consulter son relevé de points."],
+["Avant la retraite","Points acquis à ce jour","Monsieur/Madame souhaite connaître le nombre de points acquis à ce jour."],
+["Avant la retraite","Estimation future retraite","Monsieur/Madame souhaite obtenir une estimation de sa future retraite complémentaire."],
+["Avant la retraite","Rendez-vous retraite","Monsieur/Madame souhaite savoir comment obtenir un entretien conseil sur sa retraite."],
+["Avant la retraite","Préparer son départ","Monsieur/Madame prépare son départ à la retraite et souhaite connaître les étapes à anticiper."],
+["Avant la retraite","Points supplémentaires","Monsieur/Madame s'interroge sur la possibilité d'acquérir des points supplémentaires."],
+["Avant la retraite","Temps partiel","Monsieur/Madame s'interroge sur l'incidence d'un temps partiel sur ses points de retraite."],
+["Avant la retraite","Chômage à venir","Monsieur/Madame s'interroge sur l'incidence d'une période de chômage à venir sur ses droits."],
+["Avant la retraite","Plusieurs employeurs","Monsieur/Madame souhaite connaître les points acquis auprès de ses différents employeurs."],
+["Avant la retraite","Activité manquante avant départ","Monsieur/Madame souhaite savoir comment signaler une période d'activité manquante avant son départ."],
+["Avant la retraite","Fin de contrat","Monsieur/Madame s'interroge sur l'incidence d'une fin de contrat de travail sur son départ à la retraite."],
+["Départs particuliers","Invalidité vers retraite","Monsieur/Madame est en invalidité et s'interroge sur le passage à la retraite."],
+["Départs particuliers","Inaptitude","Monsieur/Madame s'interroge sur un départ à la retraite pour inaptitude au travail."],
+["Départs particuliers","Handicap","Monsieur/Madame souhaite des informations concernant un départ à la retraite pour handicap."],
+["Départs particuliers","Carrière longue","Monsieur/Madame souhaite des informations concernant un départ pour carrière longue."],
+["Départs particuliers","Pension d'invalidité","Monsieur/Madame s'interroge sur l'incidence de sa pension d'invalidité sur sa retraite complémentaire."],
+["Départs particuliers","Arrêt maladie","Monsieur/Madame est en arrêt maladie à l'approche de son départ et s'interroge sur les démarches."],
+["Départs particuliers","Pension de base","Monsieur/Madame perçoit une pension de retraite de base et s'interroge sur l'articulation avec sa retraite complémentaire."],
+["Départs particuliers","Départ à date précise","Monsieur/Madame souhaite partir à une date précise et demande les délais à respecter."],
+["Départs particuliers","Départ imminent","Monsieur/Madame souhaite partir à la retraite prochainement et demande les démarches à engager en priorité."],
+["Carrières mixtes et étranger","Plusieurs régimes","Monsieur/Madame a cotisé auprès de plusieurs régimes et s'interroge sur la coordination de ses demandes."],
+["Carrières mixtes et étranger","Salarié et indépendant","Monsieur/Madame a exercé en tant que salarié et en tant qu'indépendant et s'interroge sur ses droits."],
+["Carrières mixtes et étranger","Régime spécial","Monsieur/Madame a relevé d'un régime spécial et s'interroge sur ses droits en retraite complémentaire."],
+["Carrières mixtes et étranger","Activité à l'étranger","Monsieur/Madame a exercé à l'étranger et souhaite savoir si cette activité ouvre des droits."],
+["Carrières mixtes et étranger","Frontalier","Monsieur/Madame a travaillé dans un pays frontalier et s'interroge sur la prise en compte de cette période."],
+["Carrières mixtes et étranger","Pension depuis l'étranger","Monsieur/Madame souhaite savoir comment percevoir sa pension depuis l'étranger."],
+["Carrières mixtes et étranger","Pension étrangère","Monsieur/Madame perçoit une pension d'un autre pays et s'interroge sur son incidence."],
+["Carrières mixtes et étranger","Convention internationale","Monsieur/Madame s'interroge sur l'application d'une convention internationale à sa situation."],
+["Aides et difficultés","Aides retraités","Monsieur/Madame souhaite connaître les aides disponibles pour les retraités."],
+["Aides et difficultés","Action sociale","Monsieur/Madame sollicite une aide d'action sociale."],
+["Aides et difficultés","Difficultés financières","Monsieur/Madame fait état de difficultés financières et souhaite connaître les possibilités d'aide."],
+["Aides et difficultés","Échelonnement","Monsieur/Madame demande un échelonnement du remboursement d'un trop-perçu."],
+["Aides et difficultés","Aide exceptionnelle","Monsieur/Madame souhaite connaître les modalités de demande d'une aide exceptionnelle."],
+["Aides et difficultés","Aide à l'autonomie","Monsieur/Madame souhaite des informations sur les services d'aide à domicile ou à l'autonomie."],
+["Aides et difficultés","Saisie ou opposition","Monsieur/Madame nous contacte concernant une saisie ou une opposition sur sa pension."],
+["Aides et difficultés","Orientation action sociale","L'assuré a été orienté vers le service d'action sociale."],
+["Aides et difficultés","Recours gracieux","Monsieur/Madame souhaite connaître les possibilités de recours gracieux."],
+["Aides et difficultés","Coordonnées action sociale","L'assuré a été orienté vers l'action sociale de sa caisse : [numéro / e-mail]."],
+["Hors périmètre","Prévoyance : prestation","Monsieur/Madame nous contacte concernant une prestation de prévoyance (décès, invalidité, arrêt de travail)."],
+["Hors périmètre","Prévoyance : assureur employeur","L'assuré a été informé que la prévoyance relève de l'assureur du contrat de son employeur et non de l'Agirc-Arrco."],
+["Fin d'appel","Adresse d'envoi communiquée","L'adresse d'envoi des documents (Centre de réception Agirc-Arrco, Gennevilliers) a été communiquée à l'assuré."],
+["Fin d'appel","Numéro de Sécu sur courrier","L'assuré a été invité à indiquer son numéro de Sécurité sociale sur chaque courrier."],
+["Contestation et recours","Contestation de décision","Monsieur/Madame conteste la décision qui lui a été notifiée."],
+["Contestation et recours","Délai de recours","Monsieur/Madame souhaite connaître les délais pour contester une décision."],
+["Contestation et recours","Former un recours","Monsieur/Madame souhaite savoir comment former un recours."],
+["Contestation et recours","Réexamen","Monsieur/Madame demande le réexamen de son dossier."],
+["Contestation et recours","Refus de pension","Monsieur/Madame conteste un refus concernant sa pension."],
+["Contestation et recours","Refus de réversion","Monsieur/Madame conteste un refus concernant sa demande de réversion."],
+["Contestation et recours","Période refusée","Monsieur/Madame conteste le rejet de la prise en compte d'une période de carrière."],
+["Contestation et recours","Copie du calcul","Monsieur/Madame demande une copie des éléments ayant servi au calcul de sa pension."],
+["Contestation et recours","Réponse écrite","Monsieur/Madame demande une réponse écrite de nos services."],
+["Contestation et recours","Voies de recours expliquées","Les voies de recours ont été expliquées à l'assuré."],
+["Sécurité et données","Message suspect","Monsieur/Madame signale avoir reçu un message ou un appel suspect se réclamant de notre organisme."],
+["Sécurité et données","Crainte de fraude","Monsieur/Madame craint une tentative de fraude."],
+["Sécurité et données","Données bancaires transmises","Monsieur/Madame signale avoir communiqué des informations bancaires à un interlocuteur suspect."],
+["Sécurité et données","Authenticité d'un courrier","Monsieur/Madame souhaite vérifier l'authenticité d'un courrier reçu."],
+["Sécurité et données","Conseil de prudence","L'assuré a été informé de ne jamais communiquer ses données personnelles ou bancaires à un interlocuteur non identifié."],
+["Sécurité et données","Signalement de fraude","Une suspicion de fraude a été signalée au service compétent."],
+["Sécurité et données","Usurpation d'identité","Monsieur/Madame signale une possible usurpation d'identité."],
+["Sécurité et données","Accès aux données","Monsieur/Madame souhaite exercer son droit d'accès à ses données personnelles."],
+["Sécurité et données","Rectification des données","Monsieur/Madame souhaite faire rectifier ses données personnelles."],
+["Sécurité et données","Suppression des données","Monsieur/Madame souhaite savoir comment demander la suppression de ses données."],
+["Sécurité et données","Démarchage","Monsieur/Madame souhaite ne plus recevoir de sollicitations de notre part."],
+["Accessibilité","Peu à l'aise avec le numérique","Monsieur/Madame est peu à l'aise avec le numérique et souhaite effectuer ses démarches autrement."],
+["Accessibilité","Courrier papier","Monsieur/Madame souhaite recevoir ses documents par courrier postal."],
+["Accessibilité","Choix papier ou numérique","Monsieur/Madame souhaite modifier son choix entre courrier papier et courrier dématérialisé."],
+["Accessibilité","Difficultés d'audition","Monsieur/Madame rencontre des difficultés d'audition : l'échange a été adapté."],
+["Accessibilité","Difficultés visuelles","Monsieur/Madame souhaite des documents adaptés à un handicap visuel."],
+["Accessibilité","Aide d'un proche","Monsieur/Madame souhaite se faire aider d'un proche pour ses démarches."],
+["Accessibilité","Aide à la lecture","L'assuré a été accompagné dans la compréhension d'un courrier reçu."],
+["Accessibilité","Vocabulaire d'un courrier","Monsieur/Madame demande des explications sur les termes employés dans un courrier."],
+["Accessibilité","Accompagnement en personne","Monsieur/Madame souhaite être accompagné en personne dans ses démarches."],
+["Rendez-vous et contacts","Prendre rendez-vous","Monsieur/Madame souhaite prendre rendez-vous (téléphone, agence ou visio)."],
+["Rendez-vous et contacts","Horaires d'accueil","Monsieur/Madame souhaite connaître les horaires d'accueil."],
+["Rendez-vous et contacts","Point d'accueil","Monsieur/Madame souhaite connaître l'adresse d'un point d'accueil."],
+["Rendez-vous et contacts","Adresse postale","Monsieur/Madame souhaite les coordonnées postales pour adresser un courrier."],
+["Rendez-vous et contacts","Contact dédié","Monsieur/Madame souhaite disposer d'un contact dédié pour le suivi de son dossier."],
+["Rendez-vous et contacts","Adresse e-mail","Monsieur/Madame souhaite connaître l'adresse e-mail de contact."],
+["Rendez-vous et contacts","Rendez-vous proposé","Un rendez-vous a été proposé à l'assuré."],
+["Rendez-vous et contacts","Rendez-vous fixé","Un rendez-vous a été fixé avec l'assuré."],
+["Appels sortants","Assuré joint","Appel sortant : l'assuré a été joint et l'échange a été réalisé."],
+["Appels sortants","Message laissé","Appel sortant : message laissé sur le répondeur de l'assuré."],
+["Appels sortants","Injoignable n°1","Appel sortant : assuré injoignable (tentative n°1)."],
+["Appels sortants","Injoignable n°2","Appel sortant : assuré injoignable (tentative n°2)."],
+["Appels sortants","Injoignable n°3","Appel sortant : assuré injoignable (tentative n°3)."],
+["Appels sortants","Numéro erroné","Appel sortant : numéro erroné ou non attribué."],
+["Appels sortants","Rappeler plus tard","Appel sortant : l'assuré demande à être rappelé à un autre moment."],
+["Appels sortants","Interlocuteur non assuré","Appel sortant : l'interlocuteur n'est pas l'assuré, aucune information n'a été communiquée."],
+["Appels sortants","Refus d'échange","Appel sortant : l'assuré ne souhaite pas poursuivre l'échange."],
+["Appels sortants","Rappel à la demande","Rappel effectué à la demande de l'assuré."],
+["Appels sortants","Plus de rappel téléphonique","L'assuré ne souhaite plus être recontacté par téléphone."],
+["Employeurs et cotisations","Déclaration de cotisations","Un employeur nous contacte concernant une déclaration de cotisations."],
+["Employeurs et cotisations","Régularisation de cotisations","Un employeur souhaite régulariser des cotisations."],
+["Employeurs et cotisations","Appel de cotisations","Un employeur s'interroge sur un appel de cotisations reçu."],
+["Employeurs et cotisations","Paiement des cotisations","Un employeur souhaite connaître les modalités de paiement de ses cotisations."],
+["Employeurs et cotisations","Cessation d'activité","Un employeur signale la cessation de son activité."],
+["Employeurs et cotisations","Cotisations non versées","Un salarié signale que son employeur n'a pas versé ses cotisations."],
+["Employeurs et cotisations","Embauche d'un retraité","Un employeur s'interroge sur l'embauche d'un salarié déjà retraité."],
+["Employeurs et cotisations","Service entreprises","Un employeur souhaite les coordonnées du service dédié aux entreprises."],
+["Employeurs et cotisations","Attestation employeur","Un employeur nous contacte afin d'obtenir une attestation."],
+["Hors périmètre","Mutuelle","L'assuré appelle au sujet de sa complémentaire santé : orientation vers l'interlocuteur dédié."],
+["Hors périmètre","Prévoyance","L'assuré appelle au sujet de sa prévoyance : orientation vers l'interlocuteur dédié."],
+["Hors périmètre","Retraite de base","L'assuré appelle au sujet de sa retraite de base : orientation vers l'organisme compétent."],
+["Hors périmètre","Épargne retraite","L'assuré appelle au sujet d'une épargne ou d'une retraite supplémentaire : orientation vers l'interlocuteur dédié."],
+["Hors périmètre","Autre régime","L'assuré appelle au sujet d'un autre régime de retraite : orientation vers l'organisme compétent."],
+["Hors périmètre","Impôts, CAF, Sécurité sociale","L'assuré appelle au sujet d'une autre administration : orientation vers l'organisme compétent."],
+["Hors périmètre","Demande hors périmètre","La demande ne relève pas de notre périmètre : l'assuré a été orienté."],
+["Hors périmètre","Coordonnées communiquées","Les coordonnées de l'organisme compétent ont été communiquées à l'assuré."],
+["Début d'appel","Sans références","L'assuré ne dispose pas de ses références de dossier."],
+["Début d'appel","Conseiller précis","Monsieur/Madame demande à échanger avec le conseiller qui a déjà traité son dossier."],
+["Début d'appel","Demande urgente","Monsieur/Madame indique que sa demande est urgente."],
+["Suivi de dossier","Étapes restantes","Monsieur/Madame souhaite connaître les étapes restantes avant le premier paiement."],
+["Suivi de dossier","Interlocuteur du dossier","Monsieur/Madame souhaite savoir à qui s'adresser pour le suivi de son dossier."],
+["Suivi de dossier","Sans nouvelles","Monsieur/Madame indique ne pas avoir de nouvelles de son dossier depuis plusieurs semaines."],
+["Suivi de dossier","Attente autre organisme","Monsieur/Madame souhaite savoir si son dossier est en attente d'une information d'un autre organisme."],
+["Suivi de dossier","Demande de pièces en cours","Monsieur/Madame souhaite savoir si une demande de pièces est en cours sur son dossier."],
+["Suivi de dossier","Motif de refus","Monsieur/Madame souhaite connaître le motif d'un refus qui lui a été notifié."],
+["Documents manquants","Justificatif de domicile","Monsieur/Madame nous contacte concernant la transmission d'un justificatif de domicile."],
+["Documents manquants","Livret de famille","Monsieur/Madame nous contacte concernant la transmission de son livret de famille."],
+["Documents manquants","Documents illisibles","Monsieur/Madame indique que les documents transmis ont été signalés comme illisibles."],
+["Documents manquants","Document non accepté","Monsieur/Madame souhaite savoir pourquoi un document transmis n'a pas été accepté."],
+["Documents manquants","Adresse d'envoi","Monsieur/Madame souhaite connaître l'adresse postale pour envoyer ses documents."],
+["Paiement","Versement en double","Monsieur/Madame signale avoir reçu un versement en double."],
+["Paiement","Versement inattendu","Monsieur/Madame signale avoir reçu un versement inattendu de nos services."],
+["Paiement","Autre compte","Monsieur/Madame souhaite recevoir sa pension sur un autre compte bancaire."],
+["Paiement","Jour de versement","Monsieur/Madame souhaite connaître le jour du mois où sa pension est versée."],
+["Paiement","Versement exceptionnel","Monsieur/Madame souhaite le détail d'un versement exceptionnel."],
+["Paiement","Régularisation rétroactive","Monsieur/Madame souhaite des explications concernant une régularisation rétroactive de sa pension."],
+["Calcul de la pension","Écart estimation / notification","Monsieur/Madame souhaite comprendre l'écart entre l'estimation reçue et le montant notifié de sa pension."],
+["Calcul de la pension","Mode de calcul","Monsieur/Madame souhaite savoir comment sa pension est calculée à partir de ses points."],
+["Calcul de la pension","Majoration plusieurs enfants","Monsieur/Madame souhaite savoir s'il/elle peut bénéficier d'une majoration pour avoir élevé plusieurs enfants."],
+["Carrière","Sans justificatifs","Monsieur/Madame souhaite savoir comment signaler une période manquante en l'absence de justificatifs."],
+["Carrière","Justificatifs de carrière","Monsieur/Madame dispose de justificatifs et souhaite les transmettre pour régulariser sa carrière."],
+["Carrière","Apprentissage ou stage","Monsieur/Madame s'interroge sur la prise en compte d'une période d'apprentissage ou de stage."],
+["Carrière","Service national","Monsieur/Madame s'interroge sur la prise en compte du service national."],
+["Carrière","Congé parental","Monsieur/Madame s'interroge sur la prise en compte d'un congé parental."],
+["Carrière","Liste des employeurs","Monsieur/Madame souhaite connaître la liste des employeurs enregistrés sur sa carrière."],
+["Espace personnel","Vérification d'identité","Monsieur/Madame rencontre une difficulté avec la vérification de son identité lors de la connexion."],
+["Espace personnel","Adresse du site","Monsieur/Madame souhaite connaître l'adresse du site de son espace personnel."],
+["Espace personnel","Application mobile","Monsieur/Madame rencontre une difficulté avec l'application mobile."],
+["Espace personnel","Supprimer son compte","Monsieur/Madame souhaite supprimer son espace personnel."],
+["Espace personnel","Notifications","Monsieur/Madame souhaite modifier ses préférences de notification."],
+["Attestations","Non-paiement","Monsieur/Madame souhaite obtenir une attestation de non-paiement."],
+["Attestations","Attestation pour l'étranger","Monsieur/Madame souhaite obtenir une attestation destinée à un organisme étranger."],
+["Attestations","Récapitulatif annuel","Monsieur/Madame souhaite obtenir le récapitulatif annuel de ses pensions versées."],
+["Attestations","Net imposable","Monsieur/Madame souhaite connaître le montant net imposable de sa pension."],
+["Changement de situation","Situation professionnelle","Monsieur/Madame nous informe d'un changement de situation professionnelle."],
+["Changement de situation","Établissement de santé","Monsieur/Madame nous informe de son entrée en établissement de santé ou d'hébergement."],
+["Changement de situation","Compte joint","Monsieur/Madame souhaite faire verser sa pension sur un compte joint."],
+["Changement de situation","Domiciliation fiscale","Monsieur/Madame nous informe d'un changement de domiciliation fiscale."],
+["Réclamations","Délai de réponse","Monsieur/Madame s'étonne du délai de réponse à sa dernière demande."],
+["Réclamations","Informations contradictoires","Monsieur/Madame signale avoir reçu des informations contradictoires de nos services."],
+["Réclamations","Courrier tardif","Monsieur/Madame indique avoir reçu un courrier tardivement."],
+["Réclamations","Qualité d'accueil","Monsieur/Madame fait part de son insatisfaction concernant l'accueil téléphonique."],
+["Réclamations","Difficulté à nous joindre","Monsieur/Madame indique avoir eu des difficultés à joindre nos services."],
+["Fin d'appel","Demande enregistrée","La demande de l'assuré a été enregistrée dans son dossier."],
+["Fin d'appel","Duplicata enregistré","Une demande de duplicata a été enregistrée."],
+["Fin d'appel","Attestation enregistrée","Une demande d'attestation a été enregistrée."],
+["Fin d'appel","Canaux de contact","L'assuré a été informé des différents moyens de contacter nos services."],
+["Fin d'appel","Délai de réception","L'assuré a été informé du délai de réception indicatif du document."],
+["Fin d'appel","Impossible sans pièce","L'assuré a été informé que la demande ne peut pas aboutir sans pièce complémentaire."],
+["Fin d'appel","Référent reprendra contact","Un conseiller référent reprendra contact avec l'assuré."],
+["Fin d'appel","Échange clôturé","L'échange a été clôturé après remerciements de l'assuré."],
+["Fin d'appel","Questions traitées","Toutes les questions de l'assuré ont été traitées."],
+["Situations particulières","Coupé par l'assuré","Communication interrompue à l'initiative de l'assuré."],
+["Situations particulières","Silence prolongé","Silence prolongé de l'assuré : appel clôturé après relance."],
+["Situations particulières","Souhaite réfléchir","L'assuré souhaite réfléchir et recontactera nos services."],
+["Situations particulières","Contexte de deuil","L'assuré est dans un contexte de deuil : l'échange a été mené avec attention."],
+["Situations particulières","Assuré pressé","L'assuré indique manquer de temps : l'essentiel a été communiqué."],
+["Situations particulières","Appel par erreur","Appel passé par erreur."],
+["Situations particulières","À confirmer","Informations à confirmer auprès du service compétent avant retour à l'assuré."],
+["Situations particulières","Forte inquiétude","L'assuré exprime une forte inquiétude : les informations ont été rappelées de façon claire."]
+].map(p=>({c:p[0],l:p[1],t:p[2],own:false}));
+const ORDER=["Début d'appel", "À compléter", "Avant la retraite", "Suivi de dossier", "Documents manquants", "Demande de retraite", "Départs particuliers", "Paiement", "Calcul de la pension", "Carrière", "Carrières mixtes et étranger", "Réversion et décès", "Cumul et reprise d'activité", "Fiscalité et prélèvements", "Aides et difficultés", "Attestations", "Espace personnel", "Accessibilité", "Changement de situation", "Mandataire et tiers", "Réclamations", "Contestation et recours", "Sécurité et données", "Rendez-vous et contacts", "Rappel et suivi interne", "Appels sortants", "Employeurs et cotisations", "Hors périmètre", "Fin d'appel", "Situations particulières"];
+BASE.push(...EXTRA);
+BASE.sort((a,b)=>ORDER.indexOf(a.c)-ORDER.indexOf(b.c));
+
+const K="girco_v2";
+let S={custom:[],favs:[],recent:[],memo:""};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast("Enregistrement local indisponible.")}}
+let cur="Tout",lastList=[];
+const $=id=>document.getElementById(id);
+const all=()=>BASE.concat(S.custom.map(p=>({...p,own:true})));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function civ(s){
+ const v=$("civ").value;if(v==="n")return s;
+ const M=v==="m";
+ const r=s.replace(/Monsieur\/Madame/g,M?"Monsieur":"Madame").replace(/qu'il\/elle/g,M?"qu'il":"qu'elle").replace(/\bil\/elle\b/g,M?"il":"elle");
+ if(M)return r;
+ return r.replace(/Assuré orienté/g,"Assurée orientée")
+  .replace(/([Aa]ssuré)(?!e)(\s+(?:a été|est|sera)\s+)(\p{L}+é)(?!\p{L})/gu,"$1e$2$3e")
+  .replace(/([Aa]ssuré)(?!e)/g,"$1e");
+}
+function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",1500)}
+function copy(s,msg){
+ const fb=()=>{const a=document.createElement("textarea");a.value=s;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast(msg)}catch(e){toast("Copie impossible")}a.remove()};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(s).then(()=>toast(msg)).catch(fb);else fb();
+}
+function hl(s,q){const e=esc(s);if(!q)return e;const r=new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/[<>&"']/g,"")+")","gi");return e.replace(r,"<mark>$1</mark>")}
+function render(){
+ const q=$("search").value.trim(),ql=q.toLocaleLowerCase("fr"),A=all();
+ const cats=[...new Set(A.map(p=>p.c))];
+ const favs=A.filter(p=>S.favs.includes(p.t));
+ const tabs=["Tout"].concat(favs.length?["★ Favoris"]:[],cats);
+ if(!tabs.includes(cur))cur="Tout";
+ $("nav").innerHTML=tabs.map(t=>{const n=t==="Tout"?A.length:t==="★ Favoris"?favs.length:A.filter(p=>p.c===t).length;
+  return `<button class="${t===cur?"on":""}" data-c="${esc(t)}">${esc(t)}<small>${n}</small></button>`}).join("");
+ $("cats").innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join("");
+ let L=A.filter(p=>(cur==="Tout"||(cur==="★ Favoris"?S.favs.includes(p.t):p.c===cur))&&(!ql||(p.c+" "+p.l+" "+p.t).toLocaleLowerCase("fr").includes(ql)));
+ lastList=L;$("count").textContent=L.length+" phrase(s)";
+ let out="",last="";
+ L.forEach(p=>{
+  if(cur==="Tout"&&p.c!==last){out+=`<div class="cat">${esc(p.c)}</div>`;last=p.c}
+  const i=A.indexOf(p),f=S.favs.includes(p.t);
+  out+=`<div class="row"><div class="txt" data-copy="${i}" title="Cliquer pour copier"><div class="lab">${hl(p.l,q)}</div><div>${hl(civ(p.t),q)}</div></div>
+  <div class="btns"><button class="ok" data-copy="${i}">Copier</button><button data-add="${i}" title="Ajouter à ma note">+</button><button class="ghost" data-fav="${i}" title="Favori">${f?"★":"☆"}</button>${p.own?`<button class="ghost" data-del="${i}" title="Supprimer">×</button>`:""}</div></div>`;
+ });
+ $("list").innerHTML=out||'<div class="empty">Aucune phrase trouvée.</div>';
+ renderRecent();
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-c],[data-copy],[data-add],[data-fav],[data-del],[data-fix]");if(!b)return;
+ const A=all(),d=b.dataset;
+ if(d.fix!==undefined){
+  const n=$("note"),m=spellData.ms[d.fix];
+  if(n.value!==spellData.txt){toast("La note a changé : relance la vérification");return}
+  n.value=spellData.txt.slice(0,m.offset)+d.r+spellData.txt.slice(m.offset+m.length);
+  checkSpelling(false);return}
+ if(d.c!==undefined){cur=d.c;render()}
+ else if(d.copy!==undefined)doCopy(A[d.copy]);
+ else if(d.add!==undefined){const n=$("note"),p=A[d.add];if(n.value===lastPrefix)n.value="";n.value+=(n.value&&!n.value.endsWith("\n")?"\n":"");const st=n.value.length;n.value+=civ(p.t)+"\n";n.scrollTop=n.scrollHeight;touch(p.t);toast(nextField(n,st)?"Ajoutée : complète le champ [ ] (Tab = suivant)":"Ajoutée à la note")}
+ else if(d.fav!==undefined){const t=A[d.fav].t;S.favs=S.favs.includes(t)?S.favs.filter(x=>x!==t):S.favs.concat(t);save();render()}
+ else if(d.del!==undefined){const p=A[d.del];if(confirm("Supprimer cette phrase ?")){S.custom=S.custom.filter(x=>x.t!==p.t||x.l!==p.l);S.favs=S.favs.filter(x=>x!==p.t);save();render()}}
+});
+let spellData={ms:[],txt:""},spellAsked=false;
+async function checkSpelling(ask){
+ const box=$("spell"),txt=$("note").value;
+ if(!txt.trim()){toast("La note est vide");return}
+ if(ask&&!spellAsked){
+  if(!confirm("Le texte de la note va être envoyé au service en ligne LanguageTool.\nVérifie qu'il ne contient aucune donnée personnelle d'assuré. Continuer ?"))return;
+  spellAsked=true}
+ box.innerHTML='<div class="sub">Vérification en cours…</div>';
+ try{
+  const r=await fetch("https://api.languagetool.org/v2/check",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({text:txt,language:"fr",level:"default"})});
+  if(!r.ok)throw new Error(r.status);
+  const ms=(await r.json()).matches;
+  spellData={ms,txt};
+  box.innerHTML=ms.length?ms.map((m,k)=>`<div class="iss"><div><mark>${esc(txt.substr(m.offset,m.length))}</mark> ${esc(m.message)}</div>${m.replacements.slice(0,3).map(x=>`<button data-fix="${k}" data-r="${esc(x.value)}">${esc(x.value)}</button>`).join("")}</div>`).join(""):'<div class="sub" style="color:var(--ok);font-weight:600">Aucune faute détectée ✓</div>';
+ }catch(e){box.innerHTML='<div class="sub" style="color:var(--warn)">Vérification impossible : pas de connexion, ou limite du service atteinte. Réessaie dans une minute.</div>'}
+}
+const FIELD=/\[[^\]]*\]/;
+function copyNote(){const v=$("note").value.trim();
+ if(!v||v===lastPrefix.trim()){toast("La note est vide");return}
+ if(FIELD.test(v)&&!confirm("Il reste des champs [ ] à compléter dans la note. Copier quand même ?"))return;
+ copy(v,"Note copiée !")}
+function touch(t){S.recent=[t].concat(S.recent.filter(x=>x!==t)).slice(0,8);save();renderRecent()}
+function doCopy(p){touch(p.t);copy(civ(p.t),FIELD.test(p.t)?"Copiée : pense à compléter les [ ]":"Phrase copiée !")}
+function renderRecent(){const A=all(),r=S.recent.map(t=>A.findIndex(p=>p.t===t)).filter(i=>i>=0).slice(0,6);
+ $("recent").innerHTML=r.length?'<span class="sub">Récentes :</span>'+r.map(i=>`<button data-copy="${i}" title="${esc(civ(A[i].t))}">${esc(A[i].l)}</button>`).join(""):""}
+function nextField(n,from){const m=/\[[^\]]*\]/g;m.lastIndex=from;const r=m.exec(n.value);if(!r)return false;n.focus();n.setSelectionRange(r.index,r.index+r[0].length);return true}
+function schema(){const n=$("note");
+ if(n.value.includes("Infos données :")){toast("Le schéma est déjà présent");return}
+ const fresh=n.value===lastPrefix;
+ if(fresh)n.value="Motif : "+n.value;
+ const pos=n.value.length;
+ n.value+="\nInfos données : \nAction réalisée : \nSuite : ";
+ n.focus();n.setSelectionRange(fresh?pos:n.value.length,fresh?pos:n.value.length)}
+const KB=[{"c": "Chiffres clés 2026", "t": "Valeur du point (valeur de service)", "k": "valeur point 1,4587 revalorisation novembre 2026 pension montant", "a": "Depuis le 1er novembre 2026, la valeur de service du point Agirc-Arrco est de 1,4587 € (+1,4 %), contre 1,4386 € auparavant.", "b": ["La pension annuelle brute = nombre de points × valeur de service du point.", "Exemple : 5 000 points × 1,4587 € = 7 293,50 € bruts par an, soit environ 607,79 € bruts par mois.", "Elle est revalorisée chaque 1er novembre et s'applique aux pensions en cours, réversion comprise.", "Historique : 1,4159 € (nov. 2023) · 1,4386 € (nov. 2024, +1,6 %) · gel faute d'accord (nov. 2025) · 1,4587 € (nov. 2026, +1,4 %).", "Source : communiqué Agirc-Arrco du 14/10/2026."]}, {"c": "Chiffres clés 2026", "t": "Prix d'achat du point (salaire de référence)", "k": "salaire de référence valeur d'achat 20,1877", "a": "En 2026, le prix d'achat du point (salaire de référence) est de 20,1877 €, inchangé par rapport à 2025.", "b": ["Points acquis = cotisations ouvrant droit (au taux contractuel) ÷ 20,1877 €.", "Ne pas confondre : le prix d'achat convertit les cotisations en points, la valeur de service convertit les points en pension."]}, {"c": "Chiffres clés 2026", "t": "Cotisations et tranches 2026", "k": "cotisation taux tranche 1 tranche 2 plafond PMSS 127 CEG CET", "a": "En 2026, les cotisations sont de 7,87 % en tranche 1 et 21,59 % en tranche 2, mais seul le taux contractuel (6,20 % et 17 %) génère des points.", "b": ["Tranche 1 : jusqu'à 1 plafond mensuel de la Sécurité sociale (4 005 € en 2026). Tranche 2 : de 4 005 € à 32 040 € par mois (8 plafonds).", "Taux d'appel de 127 % : la part au-delà du taux contractuel finance l'équilibre du régime sans créer de points.", "CEG : 2,15 % (T1) et 2,70 % (T2) ; CET : 0,35 % sur la totalité du salaire.", "Répartition : 60 % employeur / 40 % salarié."]}, {"c": "Chiffres clés 2026", "t": "Plafond des majorations pour enfants", "k": "majoration enfants plafond 2367,48", "a": "Le plafond des majorations pour enfants nés ou élevés est de 2 367,48 € (circulaire Agirc-Arrco 2025-15-DT).", "b": ["Chiffre fixé pour 2025-2026 : à revérifier si une circulaire plus récente le modifie après la revalorisation de novembre 2026."]}, {"c": "Comprendre le régime", "t": "Fonctionnement par points", "k": "points régime répartition arrco agirc fusion complémentaire obligatoire", "a": "L'Agirc-Arrco est le régime de retraite complémentaire obligatoire des salariés du privé : les cotisations de chaque année sont converties en points, et la pension est calculée sur le total des points.", "b": ["Régime unique depuis la fusion de l'Agirc et de l'Arrco (2019).", "Elle s'ajoute à la retraite de base (Assurance retraite pour le régime général).", "Elle n'est pas versée automatiquement : une demande est nécessaire (une demande unique est possible sur info-retraite.fr)."]}, {"c": "Comprendre le régime", "t": "Calcul de la pension", "k": "calcul pension brut net exemple formule points", "a": "La pension complémentaire annuelle brute se calcule ainsi : total des points × valeur de service du point, auxquels s'ajoutent les éventuelles majorations.", "b": ["Le montant versé est net des prélèvements : CSG, CRDS, Casa (selon le revenu fiscal de référence) et prélèvement à la source de l'impôt.", "En retraite progressive, la pension est proportionnelle à la part de retraite versée.", "Ne communiquer un montant précis qu'à partir du dossier (relevé de points, notification)."]}, {"c": "Comprendre le régime", "t": "Points gratuits et périodes assimilées", "k": "points gratuits chômage maladie maternité invalidité périodes", "a": "Certaines périodes sans activité peuvent donner des points sans cotisation (par exemple chômage indemnisé, maladie, maternité, invalidité).", "b": ["Règles et nombre de points variables selon la situation : à vérifier sur le relevé de points de l'assuré.", "En cas de période manquante, demander à l'assuré des justificatifs (attestations, bulletins de salaire)."]}, {"c": "Départ à la retraite", "t": "Âge légal et trimestres (après suspension 2026)", "k": "âge légal trimestres 62 ans 9 mois 1964 1965 suspension LFSS 2026 taux plein 67 ans réforme tableau génération", "a": "Pour les pensions prenant effet à partir du 1er septembre 2026 (jusqu'au 1er janvier 2028), la suspension de la réforme fixe l'âge légal et la durée requise selon la génération (tableau dans la fiche) ; le taux plein est automatique à 67 ans.", "b": ["Sept.-déc. 1961 : 62 ans 3 mois · 169 trimestres.", "1962 : 62 ans 6 mois · 169 trimestres.", "1963 (toute l'année) : 62 ans 9 mois · 170 trimestres.", "1964 : 62 ans 9 mois · 170 trimestres (au lieu de 63 ans · 171).", "Janvier-mars 1965 : 62 ans 9 mois · 170 trimestres.", "Avril-déc. 1965 : 63 ans · 171 trimestres.", "1966 : 63 ans 3 mois · 172 trimestres. 1967 : 63 ans 6 mois · 172. 1968 : 63 ans 9 mois · 172.", "1969 et après : 64 ans · 172 trimestres.", "Loi du 30/12/2025 (LFSS 2026), article 105 : la réforme de 2023 n'est pas abrogée, seulement suspendue. Tableau d'après une synthèse syndicale et l'Assurance retraite : confirmer avec le simulateur officiel."]}, {"c": "Départ à la retraite", "t": "Fin du malus et du bonus Agirc-Arrco", "k": "coefficient de solidarité malus bonus 10 % supprimé coefficient majorant minoration", "a": "Le coefficient de solidarité (malus de 10 % pendant 3 ans) et les coefficients majorants (bonus) ne s'appliquent plus.", "b": ["Suppression pour les retraites liquidées à compter du 1er décembre 2023, avec un effet étendu aux pensions déjà liquidées à partir du 1er avril 2024 (à confirmer sur la circulaire Agirc-Arrco).", "Si un assuré évoque une minoration sur sa notification, vérifier la date d'effet de sa pension avant de répondre."]}, {"c": "Départ à la retraite", "t": "Quand et comment demander sa retraite", "k": "demande retraite délai 4 mois 5 mois 6 mois demande unique info retraite date de départ", "a": "Il est conseillé de demander sa retraite 4 à 6 mois avant la date souhaitée, en ligne sur info-retraite.fr (demande unique) ou depuis l'espace personnel de chaque régime.", "b": ["La demande unique en ligne vaut pour tous les régimes de base et complémentaires.", "Date de départ : toujours le 1er jour d'un mois, jamais antérieure au dépôt de la demande ; sans date indiquée, elle est fixée au 1er du mois suivant la réception.", "Assurance retraite : dossier complet au moins 4 mois civils avant le départ pour un paiement dès le mois suivant (5 mois conseillés) ; Agirc-Arrco : 6 mois conseillés.", "Si la complémentaire est demandée trop longtemps après la notification de la retraite de base, les deux pensions peuvent ne pas partir à la même date (à vérifier selon le dossier).", "L'outil « Mes justificatifs » sur info-retraite.fr liste les pièces à joindre."]}, {"c": "Départ à la retraite", "t": "Pièces à fournir pour la demande", "k": "documents justificatifs pièces demande retraite", "a": "Pièces habituelles : pièce d'identité, RIB, livret de famille ou acte de naissance, et justificatifs de carrière en cas de période manquante.", "b": ["La liste exacte dépend de la situation (outil « Mes justificatifs » sur info-retraite.fr).", "Selon le cas : attestations d'employeur, bulletins de salaire, justificatifs de chômage, maladie ou maternité, notification de retraite de base.", "Les pièces peuvent être transmises en ligne depuis l'espace personnel."]}, {"c": "Départ à la retraite", "t": "Premier paiement et date de versement", "k": "paiement date versement début de mois premier paiement", "a": "La retraite Agirc-Arrco est normalement versée le premier jour du mois (le jour ouvré suivant s'il est férié).", "b": ["Le premier versement dépend de la date d'effet et de la complétude du dossier : ne pas annoncer de date ferme sans vérifier le dossier.", "La revalorisation du 1er novembre apparaît sur le versement de début novembre (2 novembre en 2026)."]}, {"c": "Départ à la retraite", "t": "Départs anticipés (carrière longue, handicap, invalidité, inaptitude)", "k": "carrière longue handicap invalidité inaptitude retraite anticipée avant âge légal", "a": "Des départs avant l'âge légal sont possibles dans certains cas (carrière longue, handicap, incapacité permanente, inaptitude ou invalidité) : les conditions sont fixées par la retraite de base et la complémentaire est liquidée en parallèle.", "b": ["Carrière longue : départ possible dès 58 ans selon l'âge de début d'activité et la durée cotisée.", "Inaptitude ou invalidité : taux plein possible dès l'âge légal.", "Orienter vers l'Assurance retraite (3960) pour l'étude des droits."]}, {"c": "Progressive & cumul", "t": "Retraite progressive", "k": "retraite progressive retraite partielle temps partiel 60 ans 150 trimestres quotité conditions", "a": "La retraite progressive (parfois appelée retraite partielle) permet de travailler à temps partiel dès 60 ans avec 150 trimestres, tout en percevant une fraction de sa pension.", "b": ["Conditions : 60 ans (pensions à compter du 1er septembre 2025), 150 trimestres tous régimes de base confondus, activité à temps partiel entre 40 % et 80 % de la durée légale ou conventionnelle.", "Salarié : accord de l'employeur nécessaire pour passer à temps partiel ; plusieurs activités réduites peuvent se cumuler.", "Part de retraite versée : 60 % si quotité de 40 % ; 40 % si 60 % ; 20 % si 80 % (la même fraction pour la base et l'Agirc-Arrco).", "Cadres au forfait jours : la quotité s'apprécie en jours.", "Demande à effectuer auprès de la caisse de base et de l'Agirc-Arrco : vérifier la démarche en ligne (espace personnel)."]}, {"c": "Progressive & cumul", "t": "Cumul emploi-retraite", "k": "cumul emploi retraite reprise activité nouveaux droits règles actuelles intégral plafonné carence", "a": "Jusqu'au 31 décembre 2026 : cumul intégral (sans plafond) si l'assuré a l'âge légal, le taux plein et a liquidé tous ses régimes ; sinon cumul plafonné.", "b": ["Cumul intégral : avoir cessé l'activité, liquidé toutes ses retraites de base et complémentaires, avoir l'âge légal avec taux plein (ou 67 ans).", "Cumul plafonné : revenus (pension + activité) limités selon le régime (par exemple 160 % du SMIC ou la moyenne des derniers salaires : à vérifier).", "Reprise chez le dernier employeur : délai de carence de 6 mois (pension suspendue en cas de non-respect).", "Nouveaux droits (seconde pension) : possibles en cumul intégral depuis le 1er septembre 2023.", "Toute reprise d'activité doit être déclarée aux caisses ; un oubli peut créer un trop-perçu."]}, {"c": "Progressive & cumul", "t": "Retraite progressive : calcul et fin", "k": "retraite progressive calcul pension part quotité fin liquidation définitive", "a": "Pendant la retraite progressive, la pension est égale à la part de retraite × le total des points × la valeur du point ; à la fin de l'activité, la retraite complète est recalculée avec les nouveaux droits acquis.", "b": ["Exemple : quotité 60 % → 40 % de la pension versée ; si 5 000 points, 40 % × 5 000 × 1,4587 € ≈ 2 917,40 € bruts par an.", "Les trimestres et points acquis pendant la période sont retenus pour la retraite définitive.", "À la cessation de l'activité, une demande de retraite définitive doit être déposée.", "Tout changement de quotité doit être signalé ; attestation de quotité à fournir chaque année."]}, {"c": "Progressive & cumul", "t": "Cumul emploi-retraite : règles à partir du 1er janvier 2027", "k": "cumul emploi retraite 2027 67 ans plafond 7000 LFSS 2026 nouvelles règles", "a": "À partir du 1er janvier 2027, la distinction intégral/plafonné disparaît : seul l'âge compte (plafond de revenus avant 67 ans, cumul libre à partir de 67 ans).", "b": ["Entre l'âge légal et 67 ans : cumul autorisé dans la limite d'un plafond (7 000 € bruts par an en 2027, revalorisé chaque année) ; au-delà, la pension est réduite (50 % du dépassement selon la presse : à vérifier).", "À partir de 67 ans : cumul intégral, sans plafond ni délai de carence.", "Nouveaux droits (seconde pension) : uniquement pour les périodes travaillées après 67 ans.", "S'applique aux nouveaux retraités à compter de 2027 : vérifier la date d'effet de la retraite de l'assuré."]}, {"c": "Majorations et réversion", "t": "Majorations pour enfants", "k": "majoration enfants 10 % 3 enfants 5 % enfant à charge plafond", "a": "La pension peut être majorée de 10 % pour au moins 3 enfants nés ou élevés, ou de 5 % par enfant à charge à la liquidation, le plus favorable des deux étant retenu.", "b": ["Plafond annuel : 2 367,48 € (2025-2026).", "Les deux majorations ne se cumulent pas.", "Vérifier la situation familiale dans le dossier avant de confirmer le droit."]}, {"c": "Majorations et réversion", "t": "Pension de réversion Agirc-Arrco", "k": "réversion 60 % veuf veuve conjoint survivant 55 ans remariage divorce", "a": "La réversion Agirc-Arrco est de 60 % des droits du conjoint décédé, sans condition de ressources, pour le conjoint survivant ou ex-conjoint divorcé non remarié.", "b": ["Mariage obligatoire (pas de durée minimale) : PACS et concubinage n'ouvrent pas droit à réversion.", "Âge minimum de 55 ans, sauf invalidité ou au moins deux enfants à charge.", "Elle prend fin en cas de remariage.", "Demande possible en ligne depuis l'espace personnel Agirc-Arrco (depuis juillet 2022).", "Distincte de la réversion de base (54 %, sous conditions de ressources : plafond 2026 de 25 001,60 € seul / 40 002,56 € en couple, d'après la presse spécialisée : à vérifier)."]}, {"c": "Majorations et réversion", "t": "Dossier de réversion : pièces et suivi", "k": "réversion pièces acte de décès livret de famille dossier", "a": "Pour une réversion, prévoir l'acte de décès, la preuve du mariage (livret de famille), la pièce d'identité et le RIB du demandeur.", "b": ["Le suivi se fait depuis l'espace personnel ; ne pas annoncer de délai ferme.", "Informer rapidement la caisse du décès pour éviter un trop-perçu."]}, {"c": "Majorations et réversion", "t": "Décès d'un retraité", "k": "décès retraité acte de décès démarches proches", "a": "En cas de décès, les proches doivent transmettre l'acte de décès : le versement s'arrête et une somme versée à tort peut être réclamée.", "b": ["Si le conjoint survivant remplit les conditions, une demande de réversion peut être déposée.", "Aucune information sur le dossier du défunt sans vérifier la qualité du demandeur."]}, {"c": "Fiscalité et prélèvements", "t": "CSG, CRDS et Casa sur la pension 2026", "k": "CSG CRDS Casa taux 3,8 6,6 8,3 revenu fiscal de référence exonération seuils", "a": "Le taux de CSG sur la pension (0 %, 3,8 %, 6,6 % ou 8,3 %) dépend du revenu fiscal de référence du foyer figurant sur l'avis d'impôt (revenus 2024 pour 2026).", "b": ["Seuils 2026, 1 part : exonération jusqu'à 13 048 € · 3,8 % jusqu'à 17 057 € · 6,6 % jusqu'à 26 472 € · 8,3 % au-delà.", "Seuils 2026, 2 parts : 20 016 € · 26 167 € · 40 604 €.", "CRDS 0,5 % dès le taux réduit ; Casa 0,3 % à partir du taux médian ; exonéré de CSG = exonéré de CRDS et de Casa.", "Total prélevé : 0 % · 4,3 % · 7,4 % · 9,1 %.", "Le nouveau taux apparaît en février sur la pension de base et en mars sur l'Agirc-Arrco. Seuils différents en outre-mer."]}, {"c": "Fiscalité et prélèvements", "t": "Prélèvement à la source et attestation fiscale", "k": "impôt prélèvement à la source taux attestation fiscale impots.gouv", "a": "Le taux de prélèvement à la source est transmis par l'administration fiscale : pour le modifier, l'assuré doit passer par son espace impots.gouv.fr ou le 0 809 401 401.", "b": ["L'attestation fiscale se télécharge depuis l'espace personnel Agirc-Arrco.", "La caisse ne peut pas modifier le taux d'imposition."]}, {"c": "Services et contacts", "t": "Contacter l'Agirc-Arrco", "k": "contact téléphone 0 970 660 660 horaires espace personnel formulaire rendez-vous agence", "a": "L'Agirc-Arrco répond au 0 970 660 660 (appel non surtaxé) du lundi au vendredi de 8h30 à 18h, ou via le formulaire de contact de l'espace personnel.", "b": ["Rendez-vous gratuits en agence, par téléphone ou en visio.", "L'assuré doit se munir de son numéro de Sécurité sociale.", "Voir l'annuaire téléphonique plus bas pour les autres organismes."]}, {"c": "Services et contacts", "t": "Info Retraite et espace personnel", "k": "info retraite mon compte retraite connexion assistance technique", "a": "Info Retraite (info-retraite.fr) est le portail commun à tous les régimes : relevé de carrière, simulation, demande unique et suivi de la demande.", "b": ["Assistance technique du portail : 09 77 40 50 30 (lundi au vendredi, 8h-17h), uniquement pour les problèmes de connexion, pas pour les questions sur les droits.", "L'Assurance retraite a sa propre assistance technique d'espace personnel : 09 71 10 20 10.", "Application mobile « Mon compte retraite » disponible."]}, {"c": "Services et contacts", "t": "Assurance retraite (base) : qui appeler", "k": "3960 carsat cnav retraite de base", "a": "La retraite de base des salariés du privé se gère auprès de l'Assurance retraite (Carsat/CNAV) au 3960, ou au +33 9 71 10 39 60 depuis l'étranger, du lundi au vendredi de 8h à 17h.", "b": ["Numéro unique pour toutes les Carsat."]}, {"c": "Services et contacts", "t": "Fraude et numéros suspects", "k": "fraude arnaque 08 faux conseiller phishing", "a": "Pour joindre l'Assurance retraite, le seul numéro officiel est le 3960 : un numéro en 08 donné par un prétendu conseiller est suspect.", "b": ["Ne jamais communiquer de données bancaires ou personnelles à un interlocuteur non identifié.", "Signaler toute suspicion selon la procédure interne."]}, {"c": "Situations particulières", "t": "Résidents à l'étranger", "k": "étranger résident certificat de vie justificatif d'existence pension virement", "a": "Les retraités résidant à l'étranger doivent fournir périodiquement un justificatif d'existence ; à défaut, le versement peut être suspendu.", "b": ["Depuis l'étranger, joindre l'Assurance retraite au +33 9 71 10 39 60.", "Les conditions de virement sur un compte à l'étranger sont à vérifier dans le dossier."]}, {"c": "Situations particulières", "t": "Plusieurs régimes (polypensionnés)", "k": "polypensionné MSA SSI CNRACL SRE Ircantec fonction publique autres caisses", "a": "Un assuré ayant cotisé dans plusieurs régimes reçoit une pension de chacun ; l'Agirc-Arrco ne gère que la part des salariés du privé.", "b": ["MSA (agricole), SSI (indépendants), SRE et CNRACL (fonction publique), Ircantec (agents contractuels) : orienter vers la caisse concernée (voir annuaire).", "La demande unique en ligne permet de saisir tous les régimes en une seule fois."]}, {"c": "Situations particulières", "t": "Action sociale Agirc-Arrco", "k": "action sociale aide à domicile momentanée sortir plus aide financière aidants prévention", "a": "L'action sociale Agirc-Arrco propose des aides aux retraités fragilisés : aide à domicile momentanée, Sortir Plus, aides financières exceptionnelles, soutien aux aidants et bilans de prévention.", "b": ["Aide à domicile momentanée : 0 971 090 971 (un conseiller étudie la prise en charge).", "Les lignes d'action sociale dépendent de la caisse d'affiliation : vérifier l'annuaire avant d'orienter.", "Les aides individuelles nécessitent un dossier avec justificatifs."]}, {"c": "Glossaire", "t": "Glossaire retraite", "k": "glossaire définition liquidation notification trop-perçu indu taux plein décote surcote trimestre tranche PASS PMSS", "a": "Liquidation : calcul et mise en paiement de la retraite ; date d'effet : 1er jour du mois de départ ; notification : courrier officiel du montant de la pension.", "b": ["Points : unité de la retraite complémentaire. Valeur de service : ce que rapporte un point par an. Prix d'achat : ce qu'il faut cotiser pour 1 point.", "Taux plein : retraite de base sans décote (durée requise atteinte, ou 67 ans). Décote / surcote : minoration / majoration de la retraite de base.", "Trop-perçu (indu) : somme versée à tort, à rembourser ou régulariser.", "Tranche 1 / tranche 2 : parts du salaire jusqu'au plafond de la Sécurité sociale, puis au-delà.", "PMSS / PASS : plafond mensuel / annuel de la Sécurité sociale (4 005 € / 48 060 € en 2026)."]}, {"c": "Bonnes pratiques conseiller", "t": "Avant de répondre", "k": "vérifier identification bonnes pratiques périmètre prudence", "a": "Je peux vous donner des informations générales ; pour votre situation précise, la réponse dépend de votre dossier.", "b": ["Identifier l'assuré avant toute information personnelle.", "Distinguer retraite de base (Assurance retraite) et retraite complémentaire (Agirc-Arrco).", "Ne jamais promettre une date ou un montant sans vérifier le dossier.", "Les règles évoluent (lois de financement, accords Agirc-Arrco) : en cas de doute, vérifier sur les sources officielles."]}, {"c": "Retraite anticipée", "t": "Vue d'ensemble des départs anticipés", "k": "départ anticipé avant âge légal carrière longue handicap incapacité invalidité inaptitude pénibilité", "a": "Il existe plusieurs départs avant l'âge légal : carrière longue, travailleur handicapé, incapacité permanente (accident du travail ou maladie professionnelle), inaptitude/invalidité, compte pénibilité (C2P) ; les conditions sont fixées par la retraite de base et la complémentaire est liquidée en parallèle.", "b": ["Carrière longue : dès 58 ans selon l'âge de début d'activité.", "Handicap : dès 55 ans (incapacité d'au moins 50 %).", "Incapacité permanente d'origine professionnelle : dès 60 ans (taux d'au moins 20 %).", "Inaptitude ou invalidité : taux plein à 62 ans.", "Orienter vers l'Assurance retraite (3960) pour l'étude du droit ; noter le dispositif évoqué dans le CRM."]}, {"c": "Retraite anticipée", "t": "Carrière longue : conditions et âges", "k": "carrière longue 58 60 62 63 ans 16 18 20 21 ans trimestres cotisés réputés cotisés", "a": "Un départ « carrière longue » est possible si l'assuré a validé 5 trimestres (4 s'il est né au dernier trimestre) avant la fin de l'année de ses 16, 18, 20 ou 21 ans, et réunit la durée cotisée requise.", "b": ["Début avant 16 ans : départ dès 58 ans. Avant 18 ans : 60 ans. Avant 21 ans : 63 ans.", "Début avant 20 ans, âge de départ selon la génération : 1964 et janv.-mars 1965 : 60 ans 3 mois · avr.-déc. 1965 : 60 ans 6 mois · 1966 : 60 ans 9 mois · 1967 : 61 ans · 1968 : 61 ans 3 mois · 1969 : 61 ans 9 mois · 1970 : 61 ans 9 mois (décret du 7 mai 2026).", "Durée cotisée requise = durée du taux plein de la génération (170 à 172 trimestres), en trimestres cotisés ou réputés cotisés (périodes assimilées limitées).", "Borne 21 ans : sans effet tant que l'âge légal est inférieur à 63 ans.", "Vérifier le relevé de carrière avant toute annonce : les trimestres avant 20 ans conditionnent tout."]}, {"c": "Retraite anticipée", "t": "Retraite anticipée pour handicap", "k": "handicap RATH travailleur handicapé 55 ans incapacité 50 %", "a": "Un assuré handicapé peut partir dès 55 ans à taux plein s'il justifie d'une incapacité permanente d'au moins 50 % (ou d'un handicap équivalent) et de la durée d'assurance cotisée exigée.", "b": ["Depuis 2023, seule la durée cotisée est exigée (plus la durée totale validée).", "Majoration de pension si l'assuré n'a pas la durée de taux plein.", "Durées cotisées par génération et âge de départ : circulaire Cnav 2026-18 (pensions à compter du 1er septembre 2026).", "Orienter vers l'Assurance retraite (3960)."]}, {"c": "Retraite anticipée", "t": "Incapacité permanente (accident du travail / maladie professionnelle)", "k": "incapacité permanente 20 % 10 % accident du travail maladie professionnelle 60 ans", "a": "Avec une incapacité permanente d'origine professionnelle d'au moins 20 %, le départ est possible dès 60 ans sans autre condition ; entre 10 % et 19 %, deux ans avant l'âge légal sous conditions d'exposition et de durée.", "b": ["Le taux de 20 % peut résulter de l'addition de plusieurs taux dont au moins un de 10 %.", "Une majoration de pension peut s'appliquer si la durée de taux plein n'est pas atteinte."]}, {"c": "Retraite anticipée", "t": "Inaptitude et invalidité", "k": "inaptitude invalidité pension d'invalidité 62 ans taux plein", "a": "Les assurés reconnus inaptes au travail ou titulaires d'une pension d'invalidité peuvent obtenir une retraite à taux plein dès 62 ans, quel que soit leur nombre de trimestres.", "b": ["La retraite pour inaptitude remplace la pension d'invalidité : pas de cumul des deux.", "À ne pas confondre avec la retraite anticipée handicap (55 ans).", "L'Agirc-Arrco est liquidée en parallèle : la demande de complémentaire reste à faire."]}, {"c": "Retraite anticipée", "t": "Compte professionnel de prévention (C2P)", "k": "C2P pénibilité points trimestres compte pénibilité", "a": "Le C2P permet de convertir des points de pénibilité en trimestres de retraite (10 points = 1 trimestre, dans la limite de 8 trimestres), en formation ou en temps partiel.", "b": ["Le solde de points se consulte sur le compte pénibilité (monacompte-ac.fr / portail dédié : vérifier le lien officiel).", "Orienter vers l'Assurance retraite pour la demande d'utilisation des points."]}, {"c": "Réversion (détail)", "t": "Réversion de la retraite de base", "k": "réversion base 54 % assurance retraite ressources plafond 55 ans remariage", "a": "La réversion du régime de base est de 54 % de la pension du défunt, versée à partir de 55 ans, sous conditions de ressources, sans durée de mariage minimale.", "b": ["Plafond annuel de ressources 2026 : 25 001,60 € (seul) / 40 002,56 € (couple) ; pension minimale 334,92 €/mois et maximale 1 081,35 €/mois (presse spécialisée : à vérifier).", "Majoration de 10 % si au moins 3 enfants ; majoration pour âge sous conditions de ressources très modestes (à vérifier).", "Le remariage ne supprime pas la réversion de base (contrairement à l'Agirc-Arrco).", "La demande se fait auprès de l'Assurance retraite (3960), séparément de la complémentaire."]}, {"c": "Réversion (détail)", "t": "Réversion : montant et évolutions", "k": "réversion montant calcul 60 % exemple majoration enfants valeur du point", "a": "La réversion Agirc-Arrco est égale à 60 % de la pension que percevait (ou aurait perçue) le défunt, et elle évolue avec la valeur du point.", "b": ["Exemple : pension du défunt de 600 € par mois → réversion d'environ 360 € par mois.", "Les majorations pour enfants du défunt sont prises en compte (à vérifier selon le dossier).", "Elle se cumule avec la retraite personnelle du conjoint survivant."]}, {"c": "Réversion (détail)", "t": "Réversion : divorce, plusieurs mariages, PACS", "k": "réversion divorce ex-conjoint plusieurs conjoints PACS concubinage remarié", "a": "Un ex-conjoint divorcé non remarié peut avoir droit à la réversion ; en cas de plusieurs mariages, la pension est partagée au prorata des durées de mariage (à vérifier).", "b": ["PACS et concubinage : aucun droit à réversion.", "Le remariage met fin à la réversion Agirc-Arrco.", "Un cas complexe (plusieurs mariages, ex-conjoint) : ne pas annoncer de montant, orienter vers la procédure interne."]}, {"c": "Réversion (détail)", "t": "Réversion : démarche et suivi", "k": "réversion demande en ligne suivi délai date d'effet pièces", "a": "La demande de réversion Agirc-Arrco se fait en ligne depuis l'espace personnel (depuis juillet 2022) ; la réversion de base se demande séparément auprès de l'Assurance retraite.", "b": ["Pièces : acte de décès, livret de famille ou acte de mariage, pièce d'identité, RIB.", "La date d'effet dépend de la date du décès et de la date de demande : à vérifier sur le dossier, ne pas annoncer de date ferme.", "Suivi depuis l'espace personnel ; délai de traitement non garanti."]}, {"c": "Retraite de base (rappels)", "t": "Taux plein, décote et surcote", "k": "taux plein décote surcote 50 % trimestres manquants pension de base plafond", "a": "Le taux plein est de 50 % pour la retraite de base, obtenu avec la durée requise ou à 67 ans ; sinon une décote s'applique par trimestre manquant, et une surcote en cas de trimestres supplémentaires après l'âge légal.", "b": ["Décote : 0,625 % par trimestre manquant (limitée à 20 trimestres). Surcote : 1,25 % par trimestre supplémentaire.", "Pension de base maximale : 50 % du plafond annuel de la Sécurité sociale (24 030 € en 2026), hors majorations.", "Règles générales : à confirmer pour un cas précis auprès de l'Assurance retraite."]}, {"c": "Retraite de base (rappels)", "t": "Minimum vieillesse (ASPA) et petites retraites", "k": "ASPA minimum vieillesse minimum contributif petite retraite faibles ressources", "a": "Si la retraite est très faible, l'assuré peut demander l'ASPA (minimum vieillesse) à sa caisse de retraite de base, sous conditions d'âge et de ressources, et le minimum contributif peut relever la pension de base.", "b": ["Les montants et plafonds sont revalorisés chaque année : à vérifier sur le site officiel.", "La retraite complémentaire est prise en compte dans les ressources.", "Orienter aussi vers l'action sociale en cas de difficulté financière."]}, {"c": "Parcours d'appel", "t": "Parcours général d'un appel", "k": "parcours appel étapes accueil identification qualification note clôture crm", "a": "Parcours standard : accueil, identification, reformulation du besoin, recherche dans le dossier, réponse, note, clôture.", "b": ["1. Accueillir et se présenter ; laisser l'assuré exposer sa demande.", "2. Identifier l'appelant avant toute information personnelle (qualité : assuré, conjoint, tiers).", "3. Reformuler le besoin et qualifier le motif.", "4. Ouvrir le dossier dans le CRM, vérifier l'historique des contacts.", "5. Répondre ou agir : information, démarche, transmission.", "6. Rédiger la note (Motif / Infos données / Action / Suite) puis clôturer en annonçant la suite."]}, {"c": "Parcours d'appel", "t": "Parcours : question sur la réversion", "k": "parcours réversion appel conjoint décès veuf", "a": "Parcours réversion : qualifier la situation (décès, mariage, âge, remariage), expliquer les conditions, indiquer les pièces et la démarche en ligne.", "b": ["1. Vérifier la qualité de l'appelant (conjoint survivant, ex-conjoint, tiers).", "2. Noter la date du décès et la situation (marié, divorcé, remarié).", "3. Annoncer les conditions Agirc-Arrco : 60 %, mariage, non remariage, 55 ans (sauf invalidité ou 2 enfants à charge).", "4. Préciser qu'il faut une demande pour la base ET pour la complémentaire.", "5. Lister les pièces et indiquer la demande en ligne ; ne pas promettre de délai ou de montant.", "6. Noter l'appel et orienter vers l'Assurance retraite (3960) pour la base."]}, {"c": "Parcours d'appel", "t": "Parcours : retraite progressive ou cumul emploi-retraite", "k": "parcours progressive cumul reprise activité qualification", "a": "Parcours : distinguer retraite progressive (temps partiel avant retraite complète) et cumul emploi-retraite (activité après liquidation), puis qualifier âge, trimestres et date de départ.", "b": ["1. Demander : retraité ou pas encore ? Salarié, indépendant ?", "2. Retraite progressive : vérifier 60 ans, 150 trimestres, quotité 40-80 % ; accord de l'employeur.", "3. Cumul : vérifier si la retraite est liquidée et si le règlement 2026 ou 2027 s'applique (date d'effet).", "4. Rappeler la déclaration de reprise d'activité aux caisses.", "5. Ne pas calculer de pension exacte sans dossier ; noter le dispositif évoqué."]}, {"c": "Parcours d'appel", "t": "Parcours : départ anticipé", "k": "parcours départ anticipé carrière longue handicap invalidité qualification", "a": "Parcours : identifier le dispositif possible (carrière longue, handicap, incapacité, invalidité) avant de donner un âge.", "b": ["1. Demander date de naissance et âge de début d'activité (avant 16, 18, 20, 21 ans).", "2. Vérifier les trimestres de début de carrière sur le relevé.", "3. Situation de santé : handicap, invalidité, incapacité permanente, inaptitude ?", "4. Donner uniquement l'âge indicatif du tableau, en précisant que l'étude du droit relève de l'Assurance retraite.", "5. Orienter vers le 3960 ou le rendez-vous retraite ; noter le dispositif évoqué."]}, {"c": "Parcours d'appel", "t": "Parcours : pension non reçue ou montant différent", "k": "parcours paiement non reçu baisse montant écart pension csg", "a": "Parcours : vérifier la date de versement, le compte bancaire et les prélèvements avant de conclure à une anomalie.", "b": ["1. Date de versement attendue (début de mois) et mois concerné.", "2. Vérifier les coordonnées bancaires enregistrées et d'éventuels rejets.", "3. Baisse de montant : nouveau taux de CSG (mars), prélèvement à la source, revalorisation (novembre), régularisation.", "4. Si anomalie probable : noter les éléments (mois, montants) et transmettre selon la procédure interne.", "5. Annoncer la suite sans promettre de délai de régularisation."]}, {"c": "Parcours d'appel", "t": "Parcours : accès à l'espace personnel", "k": "parcours mot de passe connexion espace personnel assistance technique", "a": "Parcours : identifier le problème (identifiant, mot de passe, code reçu, compte bloqué), guider pas à pas, orienter vers l'assistance technique si besoin.", "b": ["1. Demander le message d'erreur exact et le canal utilisé (site, application).", "2. Rappeler la réinitialisation du mot de passe et la vérification des coordonnées (e-mail, mobile).", "3. Code non reçu : vérifier l'adresse e-mail ou le numéro enregistré.", "4. Toujours bloqué : assistance technique (Info Retraite 09 77 40 50 30 ; Assurance retraite 09 71 10 20 10).", "5. Ne jamais demander ni noter le mot de passe de l'assuré."]}, {"c": "Parcours d'appel", "t": "Parcours : appel d'un tiers ou décès", "k": "parcours tiers mandat procuration décès notaire conjoint", "a": "Parcours : ne communiquer aucune information confidentielle sans vérifier la qualité du tiers (mandat, représentant légal, accord de l'assuré présent sur la ligne).", "b": ["1. Identifier le tiers et son lien avec l'assuré.", "2. Sans mandat : informations générales seulement ; inviter l'assuré à rappeler ou à fournir un mandat.", "3. Décès : demander l'acte de décès et orienter vers la démarche de réversion si applicable.", "4. Noter l'identité du tiers et ce qui a été communiqué."]}, {"c": "Parcours d'appel", "t": "Parcours : réclamation", "k": "parcours réclamation insatisfaction mécontentement responsable médiateur", "a": "Parcours : écouter, reformuler, expliquer ce qui est possible, annoncer l'action concrète, noter les faits sans jugement.", "b": ["1. Laisser l'assuré s'exprimer sans l'interrompre, puis reformuler.", "2. Reconnaître la gêne, sans porter de jugement sur le service concerné.", "3. Vérifier l'historique des contacts et l'état du dossier.", "4. Annoncer l'action : relance, transmission, rappel ; ne pas promettre de résultat.", "5. Si demande de responsable ou de réclamation écrite : suivre la procédure interne."]}, {"c": "Parcours d'appel", "t": "Parcours : orienter vers l'action sociale", "k": "parcours action sociale orientation aide financière autonomie aidant prévention", "a": "Parcours : identifier la caisse, qualifier la difficulté, donner le bon contact, noter sans promettre.", "b": ["1. Identifier la caisse d'affiliation (groupe) de l'assuré, ou celle du conjoint décédé.", "2. Qualifier le besoin : aide financière, perte d'autonomie, aidant, prévention, habitat.", "3. Donner le numéro du service d'action sociale du groupe (et l'e-mail s'il est publié) : voir le bandeau « groupes ».", "4. Rappeler : une seule demande par foyer, dossier avec justificatifs, aucune garantie d'attribution.", "5. Si détresse immédiate, orienter aussi vers les services d'urgence adaptés selon la procédure interne.", "6. Noter l'orientation dans le CRM (modèle ci-dessous)."]}, {"c": "Parcours d'appel", "t": "Parcours : question de prévoyance", "k": "parcours prévoyance décès invalidité incapacité orientation assureur", "a": "Parcours : confirmer qu'il s'agit de prévoyance (et non de retraite), identifier l'assureur du contrat de l'employeur, puis orienter.", "b": ["1. Qualifier : arrêt de travail, invalidité, décès, rente éducation ?", "2. Rappeler que la prévoyance relève de l'assureur du contrat de l'employeur et non de l'Agirc-Arrco.", "3. Demander l'employeur et le groupe indiqué sur les courriers (numéro d'adhérent, espace client).", "4. Donner le contact du centre de gestion ou renvoyer vers l'espace client / la notice.", "5. Ne promettre aucune prestation ; noter l'orientation (modèle ci-dessous)."]}, {"c": "Modèles de notes CRM", "t": "Tutoriel CRM : squelette d'une saisie", "k": "crm tutoriel saisie fiche interaction motif sous-motif note tâche relance clôture", "a": "Squelette de saisie à adapter à ton CRM : ouvrir la fiche, qualifier, noter, créer la suite, clôturer.", "b": ["1. Ouvrir ou créer la fiche de l'assuré (recherche par nom / numéro : [à adapter à ton CRM]).", "2. Créer l'interaction et choisir le canal (appel entrant / sortant).", "3. Sélectionner le motif et le sous-motif.", "4. Rédiger la note (modèle ci-dessous) : faits, informations données, actions, suite.", "5. Créer la tâche, le rappel ou la transmission si une suite est prévue.", "6. Valider et clôturer ; vérifier qu'aucune donnée sensible inutile n'est saisie."]}, {"c": "Modèles de notes CRM", "t": "Modèle de note standard", "k": "note crm modèle standard motif infos données action suite", "a": "Motif : [motif]. Infos données : [informations communiquées]. Action : [action réalisée]. Suite : [suite prévue].", "b": ["Une note factuelle : ce qui a été dit et fait, sans jugement.", "Utiliser le bouton « + Note » puis Tab pour passer d'un champ [ ] au suivant."]}, {"c": "Modèles de notes CRM", "t": "Modèle de note : réversion", "k": "note crm réversion modèle", "a": "Appel concernant une pension de réversion. Situation : [décès le … / statut du demandeur]. Informations communiquées : conditions Agirc-Arrco (60 %, mariage, non remariage, 55 ans). Pièces à fournir : [liste]. Démarche indiquée : demande en ligne. Suite : [suite].", "b": ["Pense à distinguer la base et la complémentaire dans la note."]}, {"c": "Modèles de notes CRM", "t": "Modèle de note : retraite progressive / cumul", "k": "note crm retraite progressive cumul modèle", "a": "Appel concernant [retraite progressive / cumul emploi-retraite]. Situation : [âge, trimestres, quotité, date d'effet]. Informations communiquées : conditions générales et déclaration à effectuer. Aucun calcul de pension communiqué sans étude du dossier. Suite : [suite].", "b": []}, {"c": "Modèles de notes CRM", "t": "Modèle de note : départ anticipé", "k": "note crm départ anticipé carrière longue modèle", "a": "Appel concernant un départ anticipé [carrière longue / handicap / invalidité / incapacité]. Situation : [date de naissance, début d'activité]. Informations communiquées : conditions générales, étude du droit par l'Assurance retraite. Orientation : [3960 / rendez-vous]. Suite : [suite].", "b": []}, {"c": "Modèles de notes CRM", "t": "Modèle de note : paiement ou montant", "k": "note crm paiement montant écart versement modèle", "a": "Appel concernant [pension non reçue / écart de montant]. Mois concerné : [mois]. Vérifications : [date de versement, coordonnées bancaires, prélèvements]. Informations communiquées : [détail]. Suite : [transmission / relance / aucune].", "b": []}, {"c": "Modèles de notes CRM", "t": "Modèle de note : réclamation", "k": "note crm réclamation modèle insatisfaction", "a": "L'assuré fait part de son insatisfaction concernant [objet]. Faits rapportés : [faits]. Informations communiquées : [détail]. Action : [relance / transmission]. Suite : [suite].", "b": []}, {"c": "Modèles de notes CRM", "t": "Modèle de note : orientation action sociale", "k": "note crm action sociale orientation modèle aide", "a": "Appel concernant [aide financière / aide à domicile / aidant / prévention]. Caisse : [groupe]. Orientation vers l'action sociale : [numéro / e-mail]. Informations communiquées : une seule demande par foyer, dossier avec justificatifs, aucune garantie d'attribution. Suite : [suite].", "b": []}, {"c": "Modèles de notes CRM", "t": "Modèle de note : prévoyance", "k": "note crm prévoyance orientation modèle décès invalidité", "a": "Appel concernant la prévoyance [décès / invalidité / incapacité]. Contrat de l'employeur : [groupe]. Informations communiquées : la prévoyance relève de l'assureur du contrat de l'employeur, distincte de la retraite complémentaire. Orientation : [centre de gestion / espace client]. Suite : [suite].", "b": []}, {"c": "Modèles de notes CRM", "t": "Modèle de note : envoi de documents", "k": "note crm envoi documents courrier gennevilliers adresse", "a": "Appel concernant l'envoi de [documents]. Statut : [actif / dossier en cours / retraité]. Adresse communiquée : Centre de réception Agirc-Arrco TSA [46662 / 66664 / 36661], 92621 Gennevilliers Cedex. Rappel : numéro de Sécurité sociale sur chaque courrier. Suite : [suite].", "b": []}, {"c": "Action sociale Agirc-Arrco", "t": "Action sociale Agirc-Arrco : vue d'ensemble", "k": "action sociale agirc arrco aides financières autonomie aidants prévention habitat isolement caisse", "a": "L'action sociale Agirc-Arrco aide les retraités et actifs fragilisés (difficultés financières, perte d'autonomie, aidants, prévention) ; elle est gérée par la caisse de retraite complémentaire d'affiliation de l'assuré.", "b": ["Services : aides financières individuelles, aide à domicile momentanée, bilans de prévention, aide aux aidants, habitat et maintien à domicile, lutte contre l'isolement.", "Une seule demande d'aide par foyer auprès des caisses Agirc-Arrco (mention figurant sur les formulaires de demande).", "Trouver la caisse et son service social : agirc-arrco.fr/caisses-de-retraite.", "Certains services sont pris en charge intégralement par la caisse, d'autres avec une participation modique.", "Source : dépliants et formulaires Agirc-Arrco et des groupes : à vérifier avant d'orienter."]}, {"c": "Action sociale Agirc-Arrco", "t": "Qui contacter : action sociale par groupe (tél., e-mail, courrier)", "k": "action sociale contact téléphone mail adresse malakoff humanis klesia apicil ag2r ircem courrier", "a": "Contacter l'action sociale de la caisse d'affiliation : AG2R 09 69 36 10 43 · Malakoff Humanis 39 96 · Klesia 09 69 39 00 54 · Apicil 04 26 23 82 44 · Ircem 09 80 98 09 90 (autres groupes : bandeau « groupes » en haut de page).", "b": ["Malakoff Humanis : aidesindividuelles.retraite@malakoffhumanis.com · courrier : Direction des activités sociales – Aides Individuelles – ASC – 94132 Fontenay-sous-Bois Cedex (flyer de mars 2025). Autonomie + : 3996.", "Klesia : aides.individuellescentralisees@klesia.fr (objet : NOM Prénom / ARF) · courrier : Action sociale – 1-13 rue Denise Buisson – 93554 Montreuil Cedex (formulaire de 2021).", "Apicil : actionsociale.retraite@apicil.com (guide de 2022).", "AG2R La Mondiale : formulaire de contact sur ag2rlamondiale.fr (aucune adresse e-mail publique trouvée).", "Agirc-Arrco (fédération) : pas d'e-mail direct, formulaire de contact en ligne ; courrier données personnelles : Agirc-Arrco, DRJ, 16-18 rue Jules César, 75012 Paris (joindre une pièce d'identité).", "Ces coordonnées proviennent de documents de 2021 à 2025 : les vérifier sur le site de la caisse avant de les communiquer."]}, {"c": "Action sociale Agirc-Arrco", "t": "Aides financières individuelles", "k": "aide financière individuelle difficultés financières dossier justificatifs commission sociale", "a": "Les caisses peuvent accorder des aides financières ponctuelles sous conditions (situation, ressources, justificatifs) : ne jamais promettre l'attribution d'une aide.", "b": ["Procédure habituelle : contact avec le service social, puis dossier avec justificatifs (revenus, charges, situation familiale).", "Une seule demande par foyer ; la décision revient à la commission sociale de la caisse.", "L'aide complète les dispositifs légaux (CCAS, CAF, Assurance retraite...) : le service peut demander que ceux-ci aient été sollicités.", "Noter l'orientation, pas de promesse de montant ni de délai."]}, {"c": "Action sociale Agirc-Arrco", "t": "Aide à domicile momentanée", "k": "aide à domicile momentanée 0 971 090 971 hospitalisation absence aidant coup dur 75 ans", "a": "L'aide à domicile momentanée (0 971 090 971) apporte une aide à domicile temporaire, par exemple au retour d'hospitalisation ou en cas d'absence d'un proche aidant.", "b": ["Pour les retraités Agirc-Arrco, avec des conditions d'âge pour certaines situations (dès 75 ans pour certaines : à vérifier).", "Un conseiller étudie la prise en charge ; participation financière possible selon le service."]}, {"c": "Action sociale Agirc-Arrco", "t": "Bilan de prévention (centres de prévention)", "k": "bilan prévention centre de prévention gratuit centredeprevention.fr", "a": "Le bilan de prévention Agirc-Arrco est gratuit : il est intégralement pris en charge par la caisse, quel que soit le niveau de ressources.", "b": ["Inscription : centredeprevention.fr, par téléphone, via Doctolib ou par coupon.", "Possibilité de bilan sur place ou en téléconsultation."]}, {"c": "Action sociale Agirc-Arrco", "t": "Aide aux aidants", "k": "aidant aidants répit accompagnement ma boussole aidants autonomie plus kit aide", "a": "Les aidants familiaux peuvent obtenir des solutions de répit et d'accompagnement ; maboussoleaidants.fr les oriente vers les aides adaptées.", "b": ["Malakoff Humanis : service Autonomie + / Essentiel Autonomie au 3996.", "Klesia : kitaide.klesia.fr.", "Orienter vers l'action sociale de la caisse de l'assuré."]}, {"c": "Action sociale Agirc-Arrco", "t": "Habitat et maintien à domicile", "k": "habitat logement adaptation maintien à domicile aide travaux isolement", "a": "Des aides existent pour adapter le logement et favoriser le maintien à domicile ; le détail varie selon la caisse.", "b": ["Orienter vers le service d'action sociale de la caisse d'affiliation.", "Ne pas annoncer de prise en charge sans étude du dossier."]}, {"c": "Courriers Agirc-Arrco", "t": "Adresses d'envoi des documents (Centre de réception Gennevilliers)", "k": "adresse courrier documents gennevilliers TSA 46662 66664 36661 centre de réception actif retraité futur retraité pièces", "a": "Les documents se postent au Centre de réception Agirc-Arrco, 92621 Gennevilliers Cedex ; seul le numéro TSA change selon le statut : actif/salarié TSA 46662 · dossier de retraite en cours TSA 66664 · retraité TSA 36661.", "b": ["Actif / futur retraité (dossier pas encore ouvert) : Centre de réception AGIRC-ARRCO – TSA 46662 – 92621 GENNEVILLIERS CEDEX.", "Dossier de retraite en cours d'étude : Centre de réception AGIRC-ARRCO – TSA 66664 – 92621 GENNEVILLIERS CEDEX.", "Retraité (allocataire) : Centre de réception AGIRC-ARRCO – TSA 36661 – 92621 GENNEVILLIERS CEDEX.", "Indiquer le numéro de Sécurité sociale sur tous les courriers ; si un courrier reçu précise une adresse de retour, utiliser celle-ci.", "En ligne : espace personnel > « Suivi de mon dossier de retraite » > « Pièces justificatives » > « Ajouter un document » (possible quand le dossier de retraite complémentaire est ouvert).", "Le formulaire de contact n'accepte pas de pièce jointe ; l'Agirc-Arrco n'a pas d'adresse e-mail directe (formulaire : agirc-arrco.fr/contacts). Un envoi par e-mail est en PDF uniquement.", "Changement d'adresse à l'étranger : courrier libre avec adresse complète et numéro de Sécurité sociale au Centre de réception.", "Attention : l'adresse de la Caisse des Français de l'Étranger (Melun) n'est pas une adresse Agirc-Arrco.", "Ircem Retraite : courriers de pension à la même adresse (Gennevilliers).", "Sources : Agirc-Arrco (page mise à jour le 24/10/2025), AG2R La Mondiale, réponses publiques Agirc-Arrco 2023-2026 : confirmer en cas de doute."]}, {"c": "Courriers Agirc-Arrco", "t": "Adresse courrier : actif / futur retraité", "k": "adresse courrier actif futur retraité salarié TSA 46662", "a": "Centre de réception AGIRC-ARRCO – TSA 46662 – 92621 GENNEVILLIERS CEDEX (assuré actif ou futur retraité sans dossier de retraite ouvert). Indiquer le numéro de Sécurité sociale.", "b": ["Dès que le dossier de retraite est ouvert, utiliser l'adresse « dossier en cours » (TSA 66664)."]}, {"c": "Courriers Agirc-Arrco", "t": "Adresse courrier : dossier de retraite en cours", "k": "adresse courrier dossier en cours d'étude TSA 66664 demande de retraite", "a": "Centre de réception AGIRC-ARRCO – TSA 66664 – 92621 GENNEVILLIERS CEDEX (dossier de retraite complémentaire en cours d'étude). Indiquer le numéro de Sécurité sociale.", "b": ["Les pièces peuvent aussi être déposées en ligne dans l'espace personnel quand le dossier est ouvert."]}, {"c": "Courriers Agirc-Arrco", "t": "Adresse courrier : retraité (allocataire)", "k": "adresse courrier retraité allocataire TSA 36661 pension", "a": "Centre de réception AGIRC-ARRCO – TSA 36661 – 92621 GENNEVILLIERS CEDEX (retraité qui perçoit sa pension). Indiquer le numéro de Sécurité sociale.", "b": ["Pour joindre un conseiller : 0 970 660 660, du lundi au vendredi de 8h30 à 18h."]}, {"c": "Prévoyance", "t": "Prévoyance : qui gère quoi", "k": "prévoyance décès invalidité incapacité arrêt de travail rente éducation obsèques OCIRP institution de prévoyance santé", "a": "La prévoyance (arrêt de travail, invalidité, décès, rentes) n'est pas gérée par l'Agirc-Arrco mais par l'institution de prévoyance choisie par l'employeur (AG2R Prévoyance, Malakoff Humanis Prévoyance, Klesia Prévoyance, Apicil Prévoyance, etc.).", "b": ["Garanties usuelles : incapacité temporaire de travail, invalidité, capital décès, frais d'obsèques, rente éducation, rente de conjoint.", "Les rentes éducation et de conjoint sont souvent assurées via l'OCIRP et gérées par délégation par les groupes.", "Les garanties dépendent du contrat de l'employeur (accord de branche ou d'entreprise) : renvoyer l'assuré à sa notice d'information.", "Distinguer : retraite complémentaire → Agirc-Arrco ; prévoyance et santé → assureur du contrat de l'employeur."]}, {"c": "Prévoyance", "t": "Prévoyance : contacts par groupe", "k": "prévoyance contact centre de gestion roubaix caluire klesia malakoff apicil ag2r adresse mail", "a": "Pour un dossier de prévoyance, s'adresser au centre de gestion indiqué sur le formulaire de l'assureur ou à l'espace client du groupe.", "b": ["AG2R La Mondiale : Centre de gestion collective – TSA 37001 – 59071 Roubaix Cedex 1 (guide de gestion 2023) ; décès/invalidité : adresse du centre de gestion en haut à gauche de l'imprimé.", "Apicil Prévoyance : 38 rue François Peissel – 69300 Caluire-et-Cuire ; contact entreprises : contrat.entreprise@apicil.com · 04 72 27 78 78.", "Malakoff Humanis Prévoyance : contact entreprises/DSN : DSN-ADP@Humanis.com · 09 70 82 15 61 (contact destiné aux entreprises, pas aux assurés).", "Klesia : action sociale prévoyance : aides.individuellesprevoyance@klesia.fr · Action sociale – 1-13 rue Denise Buisson – 93554 Montreuil Cedex.", "Autres groupes (Audiens, Ircem, Pro BTP…) : site du groupe ; numéros pour assurés indiqués sur les courriers de l'assureur.", "Je n'ai pas trouvé de numéro grand public de prévoyance fiable par groupe : voir les courriers ou l'espace client."]}, {"c": "Prévoyance", "t": "Prévoyance : décès, invalidité, incapacité", "k": "prévoyance décès invalidité incapacité dossier démarches prestations rente sinistre", "a": "Pour un sinistre de prévoyance, le dossier se transmet au centre de gestion indiqué sur le formulaire de déclaration de l'assureur ; l'employeur est souvent le premier interlocuteur.", "b": ["Décès : déclaration de décès et pièces demandées (acte de décès, justificatifs des bénéficiaires).", "Invalidité ou incapacité : attestations de la Sécurité sociale (arrêt de travail, notification d'invalidité).", "Les prestations dépendent du contrat : ne pas promettre de montant ni de délai.", "La réversion de retraite complémentaire est une démarche distincte de la prévoyance."]}];
+S.tutos=S.tutos||[];
+let kbCat="Tout";
+const kbAll=()=>KB.concat(S.tutos.map((x,j)=>{const L=x.s.split("\n").filter(Boolean);return {c:"Mes tutos CRM",t:x.t,k:x.t,a:L[0]||"",b:L.slice(1),cp:x.s,own:j}}));
+function kbRender(){
+ const A=kbAll(),q=$("kbq").value.trim().toLocaleLowerCase("fr"),cats=["Tout"].concat([...new Set(A.map(f=>f.c))]);
+ if(!cats.includes("Mes tutos CRM"))cats.push("Mes tutos CRM");
+ $("kbchips").innerHTML=cats.map(c=>`<button class="${c===kbCat?"solid":""}" data-kc="${esc(c)}">${esc(c)}</button>`).join("");
+ const L=A.map((f,i)=>({...f,i})).filter(f=>(kbCat==="Tout"||f.c===kbCat)&&(!q||(f.t+" "+f.k+" "+f.a+" "+f.b.join(" ")).toLocaleLowerCase("fr").includes(q)));
+ let out="",last="";
+ L.forEach(f=>{
+  if(kbCat==="Tout"&&f.c!==last){out+=`<div class="cat">${esc(f.c)}</div>`;last=f.c}
+  out+=`<details class="kbitem"${q?" open":""}><summary><b>${esc(f.t)}</b><div class="kba">${esc(f.a)}</div></summary><ul>${f.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="btns"><button class="ok" data-kcopy="${f.i}">Copier la réponse</button><button data-kadd="${f.i}">+ Note</button>${f.own!==undefined?`<button class="danger" data-kdel="${f.own}">Supprimer</button>`:""}</div></details>`});
+ $("kblist").innerHTML=out||(kbCat==="Mes tutos CRM"?'<div class="empty">Aucun tuto perso : ajoute le tien ci-dessous (les étapes de ton CRM).</div>':'<div class="empty">Aucune fiche trouvée.</div>');
+}
+$("kb").addEventListener("click",e=>{
+ const b=e.target.closest("[data-kc],[data-kcopy],[data-kadd],[data-kdel]");if(!b)return;const d=b.dataset;
+ if(d.kc!==undefined){kbCat=d.kc;kbRender()}
+ else if(d.kcopy!==undefined){const f=kbAll()[d.kcopy];copy(f.cp||f.a,"Réponse copiée !")}
+ else if(d.kdel!==undefined){if(confirm("Supprimer ce tuto ?")){S.tutos.splice(+d.kdel,1);save();kbRender()}}
+ else{const f=kbAll()[d.kadd],n=$("note");if(n.value===lastPrefix)n.value="";n.value+=(n.value&&!n.value.endsWith("\n")?"\n":"");const st=n.value.length;n.value+=(f.cp||f.a)+"\n";toast(nextField(n,st)?"Ajoutée : complète le champ [ ] (Tab = suivant)":"Ajoutée à la note")}});
+$("kbq").addEventListener("input",kbRender);
+function addTuto(){const t=$("ktitle").value.trim(),s=$("ksteps").value.trim();if(!t||!s){toast("Remplis le titre et les étapes");return}
+ S.tutos.push({t,s});save();$("ktitle").value="";$("ksteps").value="";kbCat="Mes tutos CRM";kbRender();toast("Tuto enregistré")}
+function goKB(){$("kb").scrollIntoView({behavior:"smooth"});$("kbq").focus()}
+document.addEventListener("keydown",e=>{const tg=(e.target.tagName||"").toLowerCase();
+ if(e.key==="k"&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!["input","textarea","select"].includes(tg)){e.preventDefault();goKB()}});
+const G=[
+{n:"Malakoff Humanis",old:["Malakoff Médéric Retraite Arrco / Agirc","Humanis","Abélio","Irnéo","CRE","Novalis Retraite","Altéa","CGRCR","Ircafex"],site:"malakoffhumanis.com",soc:"39 96 (service gratuit + prix d'un appel local) · Autonomie + : 3996",mail:"aidesindividuelles.retraite@malakoffhumanis.com",adr:"Malakoff Humanis – Direction des activités sociales – Aides Individuelles – ASC – 94132 Fontenay-sous-Bois Cedex",prev:"Malakoff Humanis Prévoyance : contact entreprises/DSN DSN-ADP@Humanis.com · 09 70 82 15 61 (pas pour les assurés)",src:"flyer aides individuelles, mars 2025"},
+{n:"AG2R La Mondiale",old:["AG2R Retraite Arrco / Agirc","Reunica"],site:"ag2rlamondiale.fr",soc:"09 69 36 10 43 (0 969 361 043)",mail:"",adr:"",prev:"AG2R Prévoyance : Centre de gestion collective – TSA 37001 – 59071 Roubaix Cedex 1",src:"site AG2R La Mondiale ; aucune adresse e-mail publique trouvée (formulaire de contact)"},
+{n:"Alliance Professionnelle Retraite",mem:["Agrica","Audiens","B2V","IRP Auto","Lourmel","Pro BTP"],old:["Camarca / CRCCA (Agrica)","Ciresa / Iricasa (B2V)","Carpilig (Lourmel)","BTP-Retraite / CNRBTPIG (Pro BTP)"],soc:"selon la caisse du groupe (voir chacune)"},
+{n:"Klesia",old:["Carcept","Klesia Retraite Arrco / Agirc","ex-groupe D&O","ex-groupe Mornay"],site:"klesia.fr",soc:"09 69 39 00 54 (non surtaxé)",mail:"aides.individuellescentralisees@klesia.fr (objet : NOM Prénom / ARF)",adr:"Klesia – Action sociale – 1-13 rue Denise Buisson – 93554 Montreuil Cedex",prev:"Action sociale prévoyance : aides.individuellesprevoyance@klesia.fr",src:"formulaire de demande d'intervention sociale, 2021"},
+{n:"Ircem",site:"ircem.com",soc:"09 80 98 09 90",note:"Courriers de pension : Centre de réception Agirc-Arrco, Gennevilliers (TSA 36661)"},
+{n:"Apicil",old:["Agira (retraite salariés / cadres)"],site:"apicil.com",soc:"04 26 23 82 44",mail:"actionsociale.retraite@apicil.com",adr:"",prev:"Apicil Prévoyance : 38 rue François Peissel – 69300 Caluire-et-Cuire · contact entreprises 04 72 27 78 78",src:"guide action sociale retraite Apicil, 2022"},
+{n:"Agrica",grp:"Alliance Professionnelle Retraite",old:["Camarca","CRCCA"],site:"groupagrica.com",soc:"0 800 944 333"},
+{n:"Audiens",grp:"Alliance Professionnelle Retraite",site:"audiens.org",soc:"01 73 17 67 26 (actifs) · 01 73 17 39 27 (retraités)"},
+{n:"B2V",grp:"Alliance Professionnelle Retraite",old:["Ciresa","Iricasa"],soc:"01 49 07 31 59"},
+{n:"IRP Auto",grp:"Alliance Professionnelle Retraite",site:"irpauto.fr",soc:"097 100 1000 (tarification particulière possible : vérifier)"},
+{n:"Lourmel",grp:"Alliance Professionnelle Retraite",old:["Carpilig"],soc:"01 40 60 20 60"},
+{n:"Pro BTP",grp:"Alliance Professionnelle Retraite",old:["BTP-Retraite","CNRBTPIG"],site:"probtp.com",soc:"lignes régionales : voir l'annuaire téléphonique plus bas"},
+{n:"CRC · CGRR · IRCOM · BTPR",old:[],soc:"coordonnées via agirc-arrco.fr/caisses-de-retraite"}
+];
+let gSel=null;
+function gInit(){$("gchips").innerHTML=G.map((g,i)=>`<button data-g="${i}" title="${esc(g.grp||"Groupe Agirc-Arrco")}">${esc(g.n.length>22?g.n.slice(0,22)+"…":g.n)}</button>`).join("")+'<button data-g="s">🔎 Ancienne caisse ?</button><button data-g="m">📮 Courrier Gennevilliers</button>'}
+function gBox(g){
+ const lines=[g.n+" – action sociale retraite","Tél : "+g.soc].concat(g.mail?["E-mail : "+g.mail]:[],g.adr?["Courrier : "+g.adr]:[]);
+ return `<div class="gbox"><h3>${esc(g.n)}</h3>${g.grp?`<p>Membre de : <b>${esc(g.grp)}</b></p>`:""}${g.mem?`<p>Caisses du groupe : <b>${esc(g.mem.join(", "))}</b></p>`:""}${g.old&&g.old.length?`<p>Anciennes caisses / institutions rattachées : ${esc(g.old.join(" · "))}</p>`:""}<p>Action sociale – téléphone : <b>${esc(g.soc)}</b>${g.site?` · site : ${esc(g.site)}`:""}</p>${g.mail?`<p>E-mail : <b>${esc(g.mail)}</b></p>`:'<p>E-mail : aucune adresse publique trouvée (formulaire de contact du site ou agirc-arrco.fr/caisses-de-retraite)</p>'}${g.adr?`<p>Courrier : ${esc(g.adr)}</p>`:""}${g.prev?`<p>Prévoyance : ${esc(g.prev)}</p>`:""}${g.note?`<p>${esc(g.note)}</p>`:""}${g.src?`<p class="sub">Source : ${esc(g.src)} (à vérifier avant de communiquer)</p>`:""}<div class="btns"><button class="ok" data-gcopy="${esc(lines.join(" | "))}">Copier la fiche</button>${g.mail?`<button data-gcopy="${esc(g.mail.split(" ")[0])}">Copier l'e-mail</button>`:""}</div></div>`}
+function gOut(){const q=$("gq").value.trim().toLocaleLowerCase("fr");
+ const L=q?G.filter(g=>(g.n+" "+(g.old||[]).join(" ")+" "+(g.mem||[]).join(" ")+" "+(g.grp||"")).toLocaleLowerCase("fr").includes(q)):(typeof gSel==="number"?[G[gSel]]:[]);
+ $("gout").innerHTML=L.length?L.map(gBox).join(""):'<div class="sub">Choisis un groupe dans le bandeau ou tape un nom (ex. Novalis, Reunica, Carcept…).</div>'}
+function gClose(){$("gpanel").hidden=true;gSel=null;document.querySelectorAll("#gchips button").forEach(b=>b.classList.remove("on"))}
+$("gchips").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;
+ gSel=b.dataset.g==="s"?"s":b.dataset.g==="m"?"m":+b.dataset.g;$("gpanel").hidden=false;$("gq").value="";if(gSel==="m"){$("gdocs").open=true;$("gdocs").scrollIntoView({block:"nearest"})}
+ document.querySelectorAll("#gchips button").forEach(x=>x.classList.toggle("on",x===b));gOut();if(gSel==="s")$("gq").focus()});
+$("gq").addEventListener("input",gOut);
+$("gpanel").addEventListener("click",e=>{const b=e.target.closest("[data-gcopy]");if(b)copy(b.dataset.gcopy,"Copié !")});
+const fr=(n,d=2)=>isFinite(n)?n.toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
+const nv=id=>{const v=parseFloat(String($(id).value).replace(/\s/g,"").replace(",","."));return isFinite(v)?v:0};
+let calcTxt="",calcPts=0;
+function calc(){
+ const sal=nv("c_sal"),pass=nv("c_pass"),prix=nv("c_prix"),t1=nv("c_t1")/100,t2=nv("c_t2")/100,vs=nv("c_vs"),plaf=nv("c_plaf");
+ const s1=Math.min(sal,pass),s2=Math.max(0,Math.min(sal,8*pass)-pass),p1=prix?s1*t1/prix:0,p2=prix?s2*t2/prix:0,pts=p1+p2;calcPts=pts;
+ const set=(id,v)=>$(id).textContent=v;
+ set("r_s1",fr(s1)+" €");set("r_s2",fr(s2)+" €");set("r_p1",fr(p1));set("r_p2",fr(p2));set("r_pts",fr(pts));set("r_pen",fr(pts*vs)+" €");
+ const pt=nv("c_pts"),opt=$("c_maj").value,nb=nv("c_nb"),frac=nv("c_frac")||100,tx=parseFloat($("c_tx").value);
+ const base=pt*vs;let maj=opt==="10"?base*.10:opt==="5"?base*.05*nb:0;maj=Math.min(maj,plaf);
+ const tot=(base+maj)*frac/100,m=tot/12,net=m*(1-tx/100),rev=.6*(base+maj)/12,need=vs?nv("c_want")*12/vs:0;
+ set("r_base",fr(base)+" €");set("r_maj",fr(maj)+" €");set("r_tot",fr(tot)+" €");set("r_m",fr(m)+" €");set("r_net",fr(net)+" €");set("r_rev",fr(rev)+" €");set("r_need",fr(need));
+ calcTxt=`Estimation indicative Agirc-Arrco : ${fr(pt)} points × ${fr(vs,4)} € = ${fr(base)} € bruts/an`+(maj?`, majoration ${fr(maj)} €`:"")+(frac!==100?`, part versée ${fr(frac,0)} %`:"")+` → ${fr(m)} € bruts/mois, soit environ ${fr(net)} € après prélèvements sociaux (${fr(tx,1)} %). Réversion 60 % : ${fr(rev)} €/mois. Estimation hors impôt, non contractuelle.`;
+}
+function calcUse(){$("c_pts").value=fr(calcPts).replace(/\s/g,"");calc()}
+function calcCopy(){calc();copy(calcTxt,"Détail copié !")}
+$("calc").addEventListener("input",calc);$("calc").addEventListener("change",calc);
+let tw=null;
+function openTeams(){
+ if(tw&&!tw.closed){tw.focus();return}
+ const w=Math.min(560,Math.round(screen.availWidth*0.35)),h=screen.availHeight,l=(screen.availLeft||0)+screen.availWidth-w;
+ tw=window.open("https://teams.microsoft.com/","teams_side",`popup=yes,width=${w},height=${h},left=${l},top=${screen.availTop||0}`);
+ if(!tw)toast("Fenêtre bloquée : autorise les pop-ups pour cette page");
+}
+let tSec=0,tInt=null;
+function showClock(){$("clock").textContent=Math.floor(tSec/60)+":"+String(tSec%60).padStart(2,"0")}
+function toggleClock(){if(tInt){clearInterval(tInt);tInt=null;$("tgl").textContent="▶"}else{tInt=setInterval(()=>{tSec++;showClock()},1000);$("tgl").textContent="⏸"}}
+function resetClock(){clearInterval(tInt);tInt=null;tSec=0;$("tgl").textContent="▶";showClock()}
+$("note").addEventListener("keydown",e=>{const n=$("note");if(e.key==="Tab"&&!e.shiftKey&&!e.ctrlKey&&!e.altKey&&nextField(n,n.selectionEnd))e.preventDefault()});
+$("search").addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&$("search").value.trim()&&lastList.length){e.preventDefault();doCopy(lastList[0])}
+ else if(e.key==="Escape"){$("search").value="";render()}});
+document.addEventListener("keydown",e=>{
+ const tg=(e.target.tagName||"").toLowerCase(),typing=tg==="input"||tg==="textarea"||tg==="select";
+ if(e.key==="/"&&!typing){e.preventDefault();$("search").focus();$("search").select()}
+ else if(e.key==="F2"){e.preventDefault();const n=$("note");n.focus();n.setSelectionRange(n.value.length,n.value.length)}
+ else if(e.key==="Enter"&&e.ctrlKey){e.preventDefault();copyNote()}});
+const PREFIX="Monsieur/Madame nous contacte pour ";
+let lastPrefix="";
+function resetNote(focus){const n=$("note");document.querySelectorAll(".chk input").forEach(c=>c.checked=false);lastPrefix=civ(PREFIX);n.value=lastPrefix;if(focus){n.focus();n.setSelectionRange(n.value.length,n.value.length)}}
+function clearNote(){resetClock();resetNote(true)}
+function onCiv(){const n=$("note");if(n.value===lastPrefix)resetNote(false);render()}
+function addPhrase(){const c=$("nc").value.trim(),l=$("nl").value.trim(),t=$("np").value.trim();
+ if(!c||!l||!t){toast("Remplis les trois champs");return}
+ S.custom.push({c,l,t});save();["nc","nl","np"].forEach(i=>$(i).value="");render();toast("Phrase ajoutée")}
+function resetCustom(){if(confirm("Supprimer toutes tes phrases personnelles ?")){S.custom=[];save();render()}}
+function exportData(){
+ const b=new Blob(["\ufeff"+all().map(p=>[p.c,p.l,p.t].join("\t")).join("\r\n")],{type:"text/tab-separated-values;charset=utf-8"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="phrases_crc_girco.tsv";a.click();URL.revokeObjectURL(a.href)}
+$("search").addEventListener("input",render);$("civ").addEventListener("change",onCiv);
+resetNote(false);
+$("memo").value=S.memo||"";showClock();
+render();
+kbRender();
+gInit();calc();
+</script>
+</body>
+</html>
